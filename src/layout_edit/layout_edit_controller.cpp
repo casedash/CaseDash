@@ -94,9 +94,9 @@ int ContainerChildAxisStart(const RenderRect& rect, bool horizontal) { return ho
 
 int ContainerChildAxisEnd(const RenderRect& rect, bool horizontal) { return horizontal ? rect.right : rect.bottom; }
 
-std::optional<int>
-    ContainerChildSlotIndexForCoordinate(const std::vector<RenderRect>& childRects, bool horizontal, int coordinate)
-{
+std::optional<int> ContainerChildSlotIndexForCoordinate(
+    const std::vector<RenderRect>& childRects, bool horizontal, int coordinate
+) {
     std::optional<int> lastSlot;
     for (int index = 0; index < static_cast<int>(childRects.size()); ++index) {
         const RenderRect& rect = childRects[static_cast<size_t>(index)];

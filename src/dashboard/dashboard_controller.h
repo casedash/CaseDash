@@ -104,8 +104,9 @@ public:
     bool ApplyContainerChildOrder(
         DashboardShellHost& shell, const LayoutContainerChildOrderEditKey& key, int fromIndex, int toIndex
     );
-    bool
-        ApplyLayoutEditValue(DashboardShellHost& shell, DashboardRenderer::LayoutEditParameter parameter, double value);
+    bool ApplyLayoutEditValue(
+        DashboardShellHost& shell, DashboardRenderer::LayoutEditParameter parameter, double value
+    );
     bool ApplyLayoutEditFont(
         DashboardShellHost& shell, DashboardRenderer::LayoutEditParameter parameter, const UiFontConfig& value
     );

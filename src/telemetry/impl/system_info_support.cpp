@@ -22,9 +22,9 @@ bool HasAvailableMetricValue(const std::vector<NamedScalarMetric>& metrics) {
     return false;
 }
 
-void
-    UpdateDiscoveredBoardSensorNames(std::vector<std::string>& cachedNames, const std::vector<std::string>& latestNames)
-{
+void UpdateDiscoveredBoardSensorNames(
+    std::vector<std::string>& cachedNames, const std::vector<std::string>& latestNames
+) {
     if (!latestNames.empty() || cachedNames.empty()) {
         cachedNames = latestNames;
     }

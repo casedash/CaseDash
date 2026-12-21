@@ -151,8 +151,9 @@ private:
     bool AutohideCursorInDashboard(POINT screenPoint) const;
     bool DrainPendingTelemetryUpdate(TelemetryUpdate& update);
     RECT DashboardClientScreenRect() const;
-    DashboardTitlebarFrameMargins
-        ComputeNativeTitlebarFrameMarginsForDpi(int clientWidth, int clientHeight, UINT dpi) const;
+    DashboardTitlebarFrameMargins ComputeNativeTitlebarFrameMarginsForDpi(
+        int clientWidth, int clientHeight, UINT dpi
+    ) const;
     DashboardTitlebarFrameMargins ComputeNativeTitlebarFrameMargins(int clientWidth, int clientHeight) const;
     DashboardTitlebarGeometry ResolveNativeTitlebarGeometry(const RECT& dashboardClientRect) const;
     RECT ResolveWindowRectForDashboardClientRect(const RECT& dashboardClientRect) const;
@@ -190,8 +191,9 @@ private:
     std::vector<std::string> NativeTitlebarThemeNames() const;
     std::optional<size_t> NativeTitlebarComboSelectionIndex(HWND combo) const;
     NativeTitlebarButton HitTestNativeTitlebarButton(POINT clientPoint) const;
-    NativeTitlebarButton
-        HitTestNativeTitlebarButton(POINT clientPoint, const DashboardTitlebarControlLayout& layout) const;
+    NativeTitlebarButton HitTestNativeTitlebarButton(
+        POINT clientPoint, const DashboardTitlebarControlLayout& layout
+    ) const;
     void PaintNativeTitlebar(HDC hdc) const;
     void PaintNativeTitlebarButton(HDC hdc, NativeTitlebarButton button) const;
     void PaintNativeTitlebarButton(

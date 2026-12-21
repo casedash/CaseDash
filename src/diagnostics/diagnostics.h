@@ -64,13 +64,16 @@ bool SaveDumpScreenshot(
     RenderPoint hoverPoint = {},
     std::string* errorText = nullptr
 );
-bool
-    SaveRenderedAppIcon(const FilePath& imagePath, const AppConfig& config, int size, std::string* errorText = nullptr);
+bool SaveRenderedAppIcon(
+    const FilePath& imagePath, const AppConfig& config, int size, std::string* errorText = nullptr
+);
 
-DiagnosticsOptions
-    GetDiagnosticsOptions(const CommandLineArguments& commandLine, DiagnosticsCommandLineTracker tracker = {});
-DiagnosticsValidationResult
-    ValidateDiagnosticsOptions(const DiagnosticsOptions& options, DiagnosticsOutputHandlers handlers = {});
+DiagnosticsOptions GetDiagnosticsOptions(
+    const CommandLineArguments& commandLine, DiagnosticsCommandLineTracker tracker = {}
+);
+DiagnosticsValidationResult ValidateDiagnosticsOptions(
+    const DiagnosticsOptions& options, DiagnosticsOutputHandlers handlers = {}
+);
 void ReportDiagnosticsError(const DiagnosticsOptions& options, std::string_view message);
 DashboardRenderer::RenderMode GetDiagnosticsRenderMode(const DiagnosticsOptions& options);
 LayoutSimilarityIndicatorMode GetSimilarityIndicatorMode(const DiagnosticsOptions& options);

@@ -77,8 +77,9 @@ public:
     const MetricDefinitionConfig* FindConfiguredMetricDefinition(std::string_view metricRef) const override;
     const std::string& ResolveConfiguredMetricSampleValueText(std::string_view metricRef) const override;
     LayoutEditActiveRegions CollectLayoutEditActiveRegions(const DashboardOverlayState& overlayState) const;
-    LayoutEditHoverResolution
-        ResolveLayoutEditHover(const DashboardOverlayState& overlayState, RenderPoint clientPoint) const;
+    LayoutEditHoverResolution ResolveLayoutEditHover(
+        const DashboardOverlayState& overlayState, RenderPoint clientPoint
+    ) const;
 
     bool Initialize(HWND hwnd = nullptr);
     void Shutdown();
@@ -103,11 +104,13 @@ public:
     LayoutEditAnchorBinding MakeEditableTextBinding(
         const WidgetLayout& widget, LayoutEditParameter parameter, int anchorId, int value
     ) const override;
-    LayoutEditAnchorBinding
-        MakeMetricTextBinding(const WidgetLayout& widget, std::string_view metricId, int anchorId) const override;
+    LayoutEditAnchorBinding MakeMetricTextBinding(
+        const WidgetLayout& widget, std::string_view metricId, int anchorId
+    ) const override;
     int ScaleLogical(int value) const;
-    std::optional<MetricListReorderOverlayState>
-        ActiveMetricListReorderDrag(const LayoutEditWidgetIdentity& widget) const override;
+    std::optional<MetricListReorderOverlayState> ActiveMetricListReorderDrag(
+        const LayoutEditWidgetIdentity& widget
+    ) const override;
     void AddWidgetAnimation(
         WidgetAnimationPtr animation,
         WidgetAnimationStatePtr targetState,
@@ -119,16 +122,18 @@ private:
     friend class DashboardLayoutEditOverlayRenderer;
     friend class DashboardRendererBenchmarkAccess;
     friend class LayoutGuideSheetRenderer;
-    friend std::vector<LayoutGuideSheetCardSummary>
-        CollectLayoutGuideSheetCardSummaries(const DashboardRenderer& renderer);
+    friend std::vector<LayoutGuideSheetCardSummary> CollectLayoutGuideSheetCardSummaries(
+        const DashboardRenderer& renderer
+    );
     friend bool SaveLayoutGuideSheetSurfacePng(
         DashboardRenderer& renderer, const FilePath& imagePath, int width, int height, Renderer::DrawCallback draw
     );
     friend bool RenderLayoutGuideSheetSurfaceOffscreen(
         DashboardRenderer& renderer, int width, int height, Renderer::DrawCallback draw
     );
-    friend void
-        BeginLayoutGuideSheetDynamicArtifacts(DashboardRenderer& renderer, const DashboardOverlayState& overlayState);
+    friend void BeginLayoutGuideSheetDynamicArtifacts(
+        DashboardRenderer& renderer, const DashboardOverlayState& overlayState
+    );
     friend void ResolveLayoutGuideSheetDynamicArtifactCollisions(DashboardRenderer& renderer);
     friend void EndLayoutGuideSheetDynamicArtifacts(DashboardRenderer& renderer);
     friend void DrawLayoutGuideSheetCard(

@@ -114,8 +114,9 @@ public:
     virtual void PushTranslation(RenderPoint offset) = 0;
     virtual void PopTranslation() = 0;
     virtual bool DrawBitmap(const RenderBitmap& bitmap, RenderPoint origin) = 0;
-    virtual bool
-        DrawBitmapRegion(const RenderBitmap& bitmap, const RenderRect& sourceRect, RenderPoint targetOrigin) = 0;
+    virtual bool DrawBitmapRegion(
+        const RenderBitmap& bitmap, const RenderRect& sourceRect, RenderPoint targetOrigin
+    ) = 0;
     virtual bool DrawBitmapRegions(const RenderBitmap& bitmap, std::span<const RenderRect> sourceRects) = 0;
     virtual bool DrawIcon(std::string_view iconName, const RenderRect& rect) = 0;
     virtual bool FillSolidRect(const RenderRect& rect, RenderColorId color) = 0;

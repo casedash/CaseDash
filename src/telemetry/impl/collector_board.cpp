@@ -44,9 +44,9 @@ bool HasConfiguredSensorName(const std::unordered_map<std::string, std::string>&
     return it != sensorNames.end() && !it->second.empty();
 }
 
-std::optional<std::string>
-    FindAutoBoardSensorName(const std::string& logicalName, const std::vector<std::string>& availableSensorNames)
-{
+std::optional<std::string> FindAutoBoardSensorName(
+    const std::string& logicalName, const std::vector<std::string>& availableSensorNames
+) {
     const auto findContaining = [&](const std::string& text) -> std::optional<std::string> {
         const auto it = std::find_if(availableSensorNames.begin(), availableSensorNames.end(), [&](const auto& name) {
             return ContainsInsensitive(name, text);

@@ -241,9 +241,9 @@ bool OverlapSupportsScroll(size_t overlap, size_t targetSampleCount) {
     return overlap + 1u >= targetSampleCount;
 }
 
-std::vector<double>
-    ScrollSamplesForShift(const std::vector<double>& scrollSamples, size_t visibleSampleCount, double plotShiftSamples)
-{
+std::vector<double> ScrollSamplesForShift(
+    const std::vector<double>& scrollSamples, size_t visibleSampleCount, double plotShiftSamples
+) {
     const size_t tailCapacity =
         scrollSamples.size() > visibleSampleCount ? scrollSamples.size() - visibleSampleCount : 0;
     const size_t sampleCount =

@@ -76,14 +76,14 @@ void RenderPath::PushCommand(const RenderPathCommand& command) {
     ++commandCount_;
 }
 
-TextLayoutOptions
-    TextLayoutOptions::SingleLine(TextHorizontalAlign horizontal, TextVerticalAlign vertical, bool clip, bool ellipsis)
-{
+TextLayoutOptions TextLayoutOptions::SingleLine(
+    TextHorizontalAlign horizontal, TextVerticalAlign vertical, bool clip, bool ellipsis
+) {
     return TextLayoutOptions{horizontal, vertical, false, ellipsis, clip};
 }
 
-TextLayoutOptions
-    TextLayoutOptions::Wrapped(TextHorizontalAlign horizontal, TextVerticalAlign vertical, bool clip, bool ellipsis)
-{
+TextLayoutOptions TextLayoutOptions::Wrapped(
+    TextHorizontalAlign horizontal, TextVerticalAlign vertical, bool clip, bool ellipsis
+) {
     return TextLayoutOptions{horizontal, vertical, true, ellipsis, clip};
 }

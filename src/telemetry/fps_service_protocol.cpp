@@ -222,9 +222,9 @@ std::vector<char> BuildCashDashServiceRequest(CashDashServiceRequestId id, const
     return output;
 }
 
-std::optional<CashDashServiceRequest>
-    ParseCashDashServiceRequest(const void* data, size_t size, std::string& diagnostics)
-{
+std::optional<CashDashServiceRequest> ParseCashDashServiceRequest(
+    const void* data, size_t size, std::string& diagnostics
+) {
     diagnostics.clear();
     const char* cursor = static_cast<const char*>(data);
     size_t remaining = size;
@@ -422,9 +422,9 @@ std::vector<char> SerializeBoardSensorsServiceSample(const BoardVendorTelemetryS
     return output;
 }
 
-std::optional<BoardVendorTelemetrySample>
-    ParseBoardSensorsServiceResponse(const void* data, size_t size, std::string& diagnostics)
-{
+std::optional<BoardVendorTelemetrySample> ParseBoardSensorsServiceResponse(
+    const void* data, size_t size, std::string& diagnostics
+) {
     diagnostics.clear();
     const char* cursor = static_cast<const char*>(data);
     size_t remaining = size;

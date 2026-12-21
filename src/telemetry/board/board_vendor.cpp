@@ -47,9 +47,9 @@ private:
     BoardVendorTelemetrySample sample_;
 };
 
-std::unique_ptr<BoardVendorTelemetryProvider>
-    CreateBoardProviderForVendor(Trace& trace, BoardVendor vendor, BoardVendorInfo info)
-{
+std::unique_ptr<BoardVendorTelemetryProvider> CreateBoardProviderForVendor(
+    Trace& trace, BoardVendor vendor, BoardVendorInfo info
+) {
     if (vendor == BoardVendor::Asus) {
         return CreateAsusBoardTelemetryProvider(trace, std::move(info));
     }

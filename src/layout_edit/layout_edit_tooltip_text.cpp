@@ -27,9 +27,9 @@ std::string TooltipText(std::string text, std::string_view descriptionText) {
     return text;
 }
 
-std::string
-    BuildTooltipText(const LayoutEditTooltipDescriptor& descriptor, double value, std::string_view descriptionText)
-{
+std::string BuildTooltipText(
+    const LayoutEditTooltipDescriptor& descriptor, double value, std::string_view descriptionText
+) {
     return TooltipText(BuildLayoutEditTooltipLine(descriptor, value), descriptionText);
 }
 

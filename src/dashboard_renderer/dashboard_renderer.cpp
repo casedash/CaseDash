@@ -205,9 +205,9 @@ DashboardRenderer::RenderMode DashboardRenderer::CurrentRenderMode() const { ret
 
 WidgetEditArtifactRegistrar& DashboardRenderer::EditArtifacts() { return *layoutResolver_; }
 
-std::optional<MetricListReorderOverlayState>
-    DashboardRenderer::ActiveMetricListReorderDrag(const LayoutEditWidgetIdentity& widget) const
-{
+std::optional<MetricListReorderOverlayState> DashboardRenderer::ActiveMetricListReorderDrag(
+    const LayoutEditWidgetIdentity& widget
+) const {
     if (activeOverlayState_ == nullptr || !activeOverlayState_->activeMetricListReorderDrag.has_value()) {
         return std::nullopt;
     }
@@ -315,9 +315,9 @@ LayoutEditAnchorBinding DashboardRenderer::MakeEditableTextBinding(
     return binding;
 }
 
-LayoutEditAnchorBinding
-    DashboardRenderer::MakeMetricTextBinding(const WidgetLayout& widget, std::string_view metricId, int anchorId) const
-{
+LayoutEditAnchorBinding DashboardRenderer::MakeMetricTextBinding(
+    const WidgetLayout& widget, std::string_view metricId, int anchorId
+) const {
     LayoutEditAnchorBinding binding;
     binding.key.widget = LayoutEditWidgetIdentity{widget.cardId, widget.editCardId, widget.nodePath};
     binding.key.subject = LayoutMetricEditKey{std::string(metricId)};
@@ -904,9 +904,9 @@ bool DashboardRenderer::HasActiveDashboardAnimation() const {
     return liveAnimationEnabled_ && renderMode_ == RenderMode::Normal && presentation_->HasActiveAnimations();
 }
 
-LayoutEditActiveRegions
-    DashboardRenderer::CollectLayoutEditActiveRegions(const DashboardOverlayState& overlayState) const
-{
+LayoutEditActiveRegions DashboardRenderer::CollectLayoutEditActiveRegions(
+    const DashboardOverlayState& overlayState
+) const {
     LayoutEditActiveRegions regions;
     size_t containerChildTargetCount = 0;
     for (const auto& target : layoutResolver_->containerChildReorderTargets_) {
@@ -1021,9 +1021,9 @@ LayoutEditActiveRegions
     return regions;
 }
 
-LayoutEditHoverResolution
-    DashboardRenderer::ResolveLayoutEditHover(const DashboardOverlayState&, RenderPoint clientPoint) const
-{
+LayoutEditHoverResolution DashboardRenderer::ResolveLayoutEditHover(
+    const DashboardOverlayState&, RenderPoint clientPoint
+) const {
     LayoutEditHoverResolution resolution;
     for (const auto& card : layoutResolver_->resolvedLayout_.cards) {
         if (card.rect.Contains(clientPoint)) {
@@ -1223,9 +1223,9 @@ LayoutEditHoverResolution
 
 int DashboardRenderer::ScaleLogical(int value) const { return renderer_->ScaleLogical(value); }
 
-std::optional<int>
-    DashboardRenderer::FindLayoutWidgetExtent(const LayoutEditWidgetIdentity& identity, LayoutGuideAxis axis) const
-{
+std::optional<int> DashboardRenderer::FindLayoutWidgetExtent(
+    const LayoutEditWidgetIdentity& identity, LayoutGuideAxis axis
+) const {
     for (const auto& card : layoutResolver_->resolvedLayout_.cards) {
         for (const auto& widget : card.widgets) {
             if (MatchesWidgetIdentity(widget, identity)) {
@@ -1272,9 +1272,9 @@ const LayoutEditAnchorRegion* DashboardRenderer::FindEditableAnchorRegion(const 
     return findIn(layoutResolver_->dynamicEditableAnchorRegions_);
 }
 
-std::optional<LayoutEditWidgetIdentity>
-    DashboardRenderer::FindFirstLayoutEditPreviewWidget(const std::string& widgetTypeName) const
-{
+std::optional<LayoutEditWidgetIdentity> DashboardRenderer::FindFirstLayoutEditPreviewWidget(
+    const std::string& widgetTypeName
+) const {
     const std::string normalizedName = ToLower(Trim(widgetTypeName));
     const auto widgetClass = normalizedName.empty() ? std::nullopt : EnumFromString<WidgetClass>(normalizedName);
     if (!widgetClass.has_value()) {
@@ -1416,9 +1416,9 @@ bool DashboardRenderer::IsWidgetAffectedByGuide(const WidgetLayout& widget, cons
         widget.rect.bottom <= guide.containerRect.bottom;
 }
 
-bool
-    DashboardRenderer::MatchesWidgetIdentity(const WidgetLayout& widget, const LayoutEditWidgetIdentity& identity) const
-{
+bool DashboardRenderer::MatchesWidgetIdentity(
+    const WidgetLayout& widget, const LayoutEditWidgetIdentity& identity
+) const {
     return identity.kind == LayoutEditWidgetIdentity::Kind::Widget &&
         widget.cardId == identity.renderCardId &&
         widget.editCardId == identity.editCardId &&

@@ -1009,9 +1009,9 @@ LenovoSensorSnapshot SnapshotFromServiceSample(const BoardVendorTelemetrySample&
     return snapshot;
 }
 
-BoardVendorTelemetrySample
-    CreateRawLenovoSampleFromSnapshot(const BoardVendorInfo& info, const LenovoSensorSnapshot& snapshot)
-{
+BoardVendorTelemetrySample CreateRawLenovoSampleFromSnapshot(
+    const BoardVendorInfo& info, const LenovoSensorSnapshot& snapshot
+) {
     BoardVendorTelemetrySample sample;
     sample.providerName = kLenovoProviderName;
     sample.boardManufacturer = info.manufacturer;

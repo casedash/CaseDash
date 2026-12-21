@@ -206,9 +206,9 @@ bool ApplyMetricListOrder(
     return ApplyLayoutEditValue(config, LayoutEditFocusKey{key}, LayoutEditValue{metricRefs});
 }
 
-bool
-    ApplyContainerChildOrder(AppConfig& config, const LayoutContainerChildOrderEditKey& key, int fromIndex, int toIndex)
-{
+bool ApplyContainerChildOrder(
+    AppConfig& config, const LayoutContainerChildOrderEditKey& key, int fromIndex, int toIndex
+) {
     const auto applyOrder = [&](LayoutNodeConfig* node) -> bool {
         if (
             node == nullptr ||

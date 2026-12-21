@@ -66,9 +66,9 @@ std::string ResolveDriveMetricLabel(const WidgetHost& renderer, std::string_view
     return std::string(fallback);
 }
 
-std::string
-    ResolveDriveMetricSampleValue(const WidgetHost& renderer, std::string_view metricRef, std::string_view fallback)
-{
+std::string ResolveDriveMetricSampleValue(
+    const WidgetHost& renderer, std::string_view metricRef, std::string_view fallback
+) {
     const std::string& sample = renderer.ResolveConfiguredMetricSampleValueText(metricRef);
     return sample.empty() ? std::string(fallback) : sample;
 }

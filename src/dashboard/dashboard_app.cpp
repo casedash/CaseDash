@@ -307,9 +307,9 @@ bool TitlebarRectsEqual(const RECT& left, const RECT& right) {
     return left.left == right.left && left.top == right.top && left.right == right.right && left.bottom == right.bottom;
 }
 
-bool
-    TitlebarControlLayoutsEqual(const DashboardTitlebarControlLayout& left, const DashboardTitlebarControlLayout& right)
-{
+bool TitlebarControlLayoutsEqual(
+    const DashboardTitlebarControlLayout& left, const DashboardTitlebarControlLayout& right
+) {
     return TitlebarRectsEqual(left.appMenuRect, right.appMenuRect) &&
         TitlebarRectsEqual(left.themeComboRect, right.themeComboRect) &&
         TitlebarRectsEqual(left.layoutComboRect, right.layoutComboRect) &&
@@ -1162,9 +1162,9 @@ RECT DashboardApp::DashboardClientScreenRect() const {
     return RECT{topLeft.x, topLeft.y, bottomRight.x, bottomRight.y};
 }
 
-DashboardTitlebarFrameMargins
-    DashboardApp::ComputeNativeTitlebarFrameMarginsForDpi(int clientWidth, int clientHeight, UINT dpi) const
-{
+DashboardTitlebarFrameMargins DashboardApp::ComputeNativeTitlebarFrameMarginsForDpi(
+    int clientWidth, int clientHeight, UINT dpi
+) const {
     RECT adjustedRect{0, 0, clientWidth, clientHeight};
     const DWORD exStyle =
         hwnd_ != nullptr ? static_cast<DWORD>(GetWindowLongPtrA(hwnd_, GWL_EXSTYLE)) : WS_EX_TOOLWINDOW;
@@ -1821,9 +1821,9 @@ DashboardApp::NativeTitlebarButton DashboardApp::HitTestNativeTitlebarButton(POI
     return HitTestNativeTitlebarButton(clientPoint, NativeTitlebarControlLayout());
 }
 
-DashboardApp::NativeTitlebarButton
-    DashboardApp::HitTestNativeTitlebarButton(POINT clientPoint, const DashboardTitlebarControlLayout& layout) const
-{
+DashboardApp::NativeTitlebarButton DashboardApp::HitTestNativeTitlebarButton(
+    POINT clientPoint, const DashboardTitlebarControlLayout& layout
+) const {
     const RECT closeRect = NativeTitlebarButtonRect(NativeTitlebarButton::Close, layout);
     if (IsRectUsable(closeRect) && PtInRect(&closeRect, clientPoint) != FALSE) {
         return NativeTitlebarButton::Close;

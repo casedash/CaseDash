@@ -714,9 +714,9 @@ private:
         return !IsExcluded(record.relative, context_.excludedPrefixes);
     }
 
-    std::optional<std::pair<std::string, std::string>>
-        ResolveProjectInclude(const std::string& currentFile, const std::string& includeText) const
-    {
+    std::optional<std::pair<std::string, std::string>> ResolveProjectInclude(
+        const std::string& currentFile, const std::string& includeText
+    ) const {
         const std::string includePath = NormalizeInclude(includeText);
         std::vector<std::string> candidates;
         candidates.push_back((FilePath(currentFile).ParentPath() / includePath).string());

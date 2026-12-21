@@ -12,9 +12,9 @@ std::string_view FieldKey(const RuntimeConfigFieldDescriptor& field) {
     return std::string_view(field.key, field.keyLength);
 }
 
-const RuntimeConfigFieldDescriptor*
-    FindField(std::span<const RuntimeConfigFieldDescriptor> fields, std::string_view key)
-{
+const RuntimeConfigFieldDescriptor* FindField(
+    std::span<const RuntimeConfigFieldDescriptor> fields, std::string_view key
+) {
     for (const RuntimeConfigFieldDescriptor& field : fields) {
         if (FieldKey(field) == key) {
             return &field;

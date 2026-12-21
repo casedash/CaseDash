@@ -250,9 +250,9 @@ void ValidateConfig(const JsonValue& config, const std::map<std::string, std::se
     }
 }
 
-ScanSettings
-    ParseScanSettings(const JsonValue& config, const std::map<std::string, std::set<std::string>>& suffixGroups)
-{
+ScanSettings ParseScanSettings(
+    const JsonValue& config, const std::map<std::string, std::set<std::string>>& suffixGroups
+) {
     const JsonValue& scan = config.At("scan");
     ScanSettings settings;
     settings.roots = ConfigStrings(scan, "roots");
@@ -307,9 +307,9 @@ private:
     const ScanSettings& settings_;
 };
 
-std::vector<FileEntry>
-    ResolveLintInputs(const LintArgs& args, const std::string& projectRoot, const ScanSettings& settings)
-{
+std::vector<FileEntry> ResolveLintInputs(
+    const LintArgs& args, const std::string& projectRoot, const ScanSettings& settings
+) {
     std::vector<FileEntry> entries;
     for (const std::string& file : args.files) {
         const std::string absolute = ResolveProjectPath(projectRoot, file);

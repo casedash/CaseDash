@@ -115,8 +115,9 @@ std::optional<DisplayPlacementTarget> ComputeDisplayPlacementTarget(
 );
 std::optional<DisplayPlacementTarget> ResolveConfiguredAutohidePlacementTarget(const AppConfig& config);
 bool DisplayPlacementTargetMatchesRect(const DisplayPlacementTarget& target, const RECT& rect);
-DisplayPlacementSchematicGeometry
-    ComputeDisplayPlacementSchematicGeometry(const DisplayMenuOption& option, const RECT& bounds);
+DisplayPlacementSchematicGeometry ComputeDisplayPlacementSchematicGeometry(
+    const DisplayMenuOption& option, const RECT& bounds
+);
 std::string SimplifyDeviceName(const std::string& deviceName);
 bool IsUsefulFriendlyName(const std::string& name);
 size_t BuildDisplayMenuOptionsForMonitor(
@@ -142,11 +143,13 @@ bool ShouldClearPreviousDisplayWallpaper(
     const std::optional<TargetMonitorInfo>& previousMonitor,
     const DisplayMenuOption& option
 );
-std::optional<DisplayWallpaperOwner>
-    ResolveCommittedDisplayWallpaperOwner(const AppConfig& config, const std::optional<TargetMonitorInfo>& monitor);
+std::optional<DisplayWallpaperOwner> ResolveCommittedDisplayWallpaperOwner(
+    const AppConfig& config, const std::optional<TargetMonitorInfo>& monitor
+);
 std::optional<DisplayWallpaperOwner> ResolveCommittedDisplayWallpaperOwner(const AppConfig& config);
-AppConfig
-    NormalizeCommittedDisplayWallpaperConfig(const AppConfig& config, const std::optional<TargetMonitorInfo>& monitor);
+AppConfig NormalizeCommittedDisplayWallpaperConfig(
+    const AppConfig& config, const std::optional<TargetMonitorInfo>& monitor
+);
 AppConfig NormalizeCommittedDisplayWallpaperConfig(const AppConfig& config);
 bool ShouldClearCommittedDisplayWallpaper(
     const std::optional<DisplayWallpaperOwner>& previousOwner, const std::optional<DisplayWallpaperOwner>& nextOwner

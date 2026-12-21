@@ -96,9 +96,9 @@ Microsoft::WRL::ComPtr<ID2D1PathGeometry> CreateD2DRenderArcGeometry(ID2D1Factor
     return geometry;
 }
 
-Microsoft::WRL::ComPtr<ID2D1PathGeometry>
-    CreateD2DRenderArcsGeometry(ID2D1Factory* factory, std::span<const RenderArc> arcs)
-{
+Microsoft::WRL::ComPtr<ID2D1PathGeometry> CreateD2DRenderArcsGeometry(
+    ID2D1Factory* factory, std::span<const RenderArc> arcs
+) {
     Microsoft::WRL::ComPtr<ID2D1PathGeometry> geometry;
     if (factory == nullptr || arcs.empty()) {
         return geometry;

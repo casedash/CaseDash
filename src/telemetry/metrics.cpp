@@ -761,9 +761,9 @@ bool ResolveMetricValue(
     return true;
 }
 
-const MetricSource::ThroughputSharedState::HistoryEntry*
-    FindThroughputHistory(const MetricSource::ThroughputSharedState& state, std::string_view metricRef)
-{
+const MetricSource::ThroughputSharedState::HistoryEntry* FindThroughputHistory(
+    const MetricSource::ThroughputSharedState& state, std::string_view metricRef
+) {
     for (size_t i = 0; i < state.historyCount; ++i) {
         const auto& entry = state.histories[i];
         if (entry.metricRef != nullptr && std::string_view(entry.metricRef) == metricRef) {
@@ -959,9 +959,9 @@ std::string ResolveFormatToken(const SYSTEMTIME& time, FormatTokenKind kind) {
     return {};
 }
 
-std::string
-    FormatWithTokens(const SYSTEMTIME& time, std::string_view format, const FormatToken* tokens, size_t tokenCount)
-{
+std::string FormatWithTokens(
+    const SYSTEMTIME& time, std::string_view format, const FormatToken* tokens, size_t tokenCount
+) {
     std::string output;
     for (size_t index = 0; index < format.size();) {
         bool matched = false;

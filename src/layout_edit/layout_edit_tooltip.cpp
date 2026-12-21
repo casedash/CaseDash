@@ -82,9 +82,9 @@ std::string BuildLayoutEditTooltipLine(const LayoutEditTooltipDescriptor& descri
     );
 }
 
-std::optional<std::string>
-    BuildMetricListOrderTooltipLine(const AppConfig& config, const LayoutNodeFieldEditKey& key, int rowIndex)
-{
+std::optional<std::string> BuildMetricListOrderTooltipLine(
+    const AppConfig& config, const LayoutNodeFieldEditKey& key, int rowIndex
+) {
     const LayoutNodeConfig* node = FindLayoutNodeFieldNode(config, key);
     if (node == nullptr || node->name != "metric_list" || rowIndex < 0) {
         return std::nullopt;
@@ -134,9 +134,9 @@ std::optional<std::string> BuildDateTimeFormatTooltipLine(const AppConfig& confi
     );
 }
 
-std::optional<std::string>
-    BuildContainerChildOrderTooltipLine(const AppConfig& config, const LayoutContainerChildOrderEditKey& key)
-{
+std::optional<std::string> BuildContainerChildOrderTooltipLine(
+    const AppConfig& config, const LayoutContainerChildOrderEditKey& key
+) {
     const LayoutNodeConfig* node = FindGuideNode(config, LayoutEditLayoutTarget{key.editCardId, key.nodePath});
     if (node == nullptr || (node->name != "rows" && node->name != "columns") || node->children.size() < 2) {
         return std::nullopt;

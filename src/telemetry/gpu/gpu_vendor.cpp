@@ -151,9 +151,9 @@ std::unique_ptr<GpuVendorTelemetryProvider> CreateGpuVendorProviderForVendor(
 
 double DedicatedVideoMemoryGb(std::uint64_t bytes) { return static_cast<double>(bytes) / (1024.0 * 1024.0 * 1024.0); }
 
-std::optional<size_t>
-    FindDuplicateGpuAdapterIndex(const std::vector<EnumeratedGpuAdapter>& adapters, const GpuAdapterInfo& info)
-{
+std::optional<size_t> FindDuplicateGpuAdapterIndex(
+    const std::vector<EnumeratedGpuAdapter>& adapters, const GpuAdapterInfo& info
+) {
     for (size_t i = 0; i < adapters.size(); ++i) {
         if (GpuAdapterViewsReferToSameHardware(adapters[i].info, info)) {
             return i;

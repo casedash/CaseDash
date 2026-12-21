@@ -22,8 +22,9 @@ struct BoardMetricSourceIndexes {
 // Size: board source maps are tiny; flat entries measured smaller than std::unordered_map.
 using BoardMetricIndexBySourceName = std::vector<BoardMetricSourceIndexes>;
 
-std::vector<NamedScalarMetric>
-    CreateRequestedBoardMetrics(const std::vector<std::string>& names, ScalarMetricUnit unit);
+std::vector<NamedScalarMetric> CreateRequestedBoardMetrics(
+    const std::vector<std::string>& names, ScalarMetricUnit unit
+);
 bool HasAvailableMetricValue(const std::vector<NamedScalarMetric>& metrics);
 void UpdateDiscoveredBoardSensorNames(
     std::vector<std::string>& cachedNames, const std::vector<std::string>& latestNames

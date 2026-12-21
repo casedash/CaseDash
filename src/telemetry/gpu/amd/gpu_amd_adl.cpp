@@ -566,8 +566,8 @@ private:
 
 }  // namespace
 
-std::unique_ptr<GpuVendorTelemetryProvider>
-    CreateAmdGpuTelemetryProvider(Trace& trace, std::optional<GpuAdapterInfo> adapter, bool collectPresentedFps)
-{
+std::unique_ptr<GpuVendorTelemetryProvider> CreateAmdGpuTelemetryProvider(
+    Trace& trace, std::optional<GpuAdapterInfo> adapter, bool collectPresentedFps
+) {
     return std::make_unique<AmdAdlxGpuTelemetryProvider>(trace, std::move(adapter), collectPresentedFps);
 }

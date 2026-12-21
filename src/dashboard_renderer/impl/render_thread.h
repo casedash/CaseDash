@@ -139,8 +139,9 @@ private:
         int height,
         std::uint64_t targetVersion
     ) const;
-    PreparedDirtyFrame
-        PrepareDirtyFrame(DashboardAnimationTimeline* timeline, const DashboardPresentationFrame& frame) const;
+    PreparedDirtyFrame PrepareDirtyFrame(
+        DashboardAnimationTimeline* timeline, const DashboardPresentationFrame& frame
+    ) const;
     void AppendPreparedDirtyAnimations(
         DashboardAnimationTimeline* timeline,
         const std::vector<DashboardPresentationAnimation>& animations,

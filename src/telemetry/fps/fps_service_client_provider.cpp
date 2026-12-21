@@ -67,9 +67,9 @@ FpsTelemetrySampleOptions OptionsForAdapter(const std::optional<GpuAdapterInfo>&
     return options;
 }
 
-const FpsTelemetrySampleOptions&
-    EffectiveOptions(const FpsTelemetrySampleOptions& requested, const FpsTelemetrySampleOptions& fallback)
-{
+const FpsTelemetrySampleOptions& EffectiveOptions(
+    const FpsTelemetrySampleOptions& requested, const FpsTelemetrySampleOptions& fallback
+) {
     return requested.gpuAdapterLuidToken.empty() ? fallback : requested;
 }
 
@@ -195,9 +195,9 @@ private:
     bool initialized_ = false;
 };
 
-std::unique_ptr<FpsTelemetryProvider>
-    CreateFpsServiceClientProvider(Trace& trace, const FpsTelemetrySampleOptions& defaultOptions)
-{
+std::unique_ptr<FpsTelemetryProvider> CreateFpsServiceClientProvider(
+    Trace& trace, const FpsTelemetrySampleOptions& defaultOptions
+) {
     return std::make_unique<FpsServiceClientProvider>(trace, defaultOptions);
 }
 
@@ -265,8 +265,8 @@ private:
 
 }  // namespace
 
-std::unique_ptr<FpsTelemetryProvider>
-    CreatePresentedFpsProvider(Trace& trace, const std::optional<GpuAdapterInfo>& adapter)
-{
+std::unique_ptr<FpsTelemetryProvider> CreatePresentedFpsProvider(
+    Trace& trace, const std::optional<GpuAdapterInfo>& adapter
+) {
     return std::make_unique<FpsHybridProvider>(trace, OptionsForAdapter(adapter));
 }

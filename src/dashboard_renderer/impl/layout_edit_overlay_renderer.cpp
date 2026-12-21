@@ -96,9 +96,9 @@ struct VisibleWidgetEntry {
     int exactTypeOrdinal = 0;
 };
 
-std::vector<VisibleWidgetEntry>::iterator
-    FindVisibleWidgetEntry(std::vector<VisibleWidgetEntry>& entries, const WidgetLayout* widget)
-{
+std::vector<VisibleWidgetEntry>::iterator FindVisibleWidgetEntry(
+    std::vector<VisibleWidgetEntry>& entries, const WidgetLayout* widget
+) {
     for (auto it = entries.begin(); it != entries.end(); ++it) {
         if (it->widget == widget) {
             return it;
@@ -354,8 +354,8 @@ void DashboardLayoutEditOverlayRenderer::DrawHoveredEditableAnchorHighlight(
     }
 }
 
-std::optional<DashboardLayoutEditOverlayRenderer::OverlayAffordanceRect>
-    DashboardLayoutEditOverlayRenderer::FindHoveredWidgetOutlineRect(const DashboardOverlayState& overlayState) const
+std::optional<DashboardLayoutEditOverlayRenderer::OverlayAffordanceRect> DashboardLayoutEditOverlayRenderer::
+    FindHoveredWidgetOutlineRect(const DashboardOverlayState& overlayState) const
 {
     if (
         overlayState.hoveredEditableWidget.has_value() &&

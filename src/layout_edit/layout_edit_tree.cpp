@@ -94,9 +94,9 @@ std::string MemberLocationText(std::string_view sectionName, std::string_view me
     );
 }
 
-std::string
-    ContainerLocationText(std::string_view sectionName, std::string_view memberName, std::string_view containerName)
-{
+std::string ContainerLocationText(
+    std::string_view sectionName, std::string_view memberName, std::string_view containerName
+) {
     return FormatText(
         "[%.*s] %.*s %.*s(...)",
         static_cast<int>(sectionName.size()),
@@ -613,9 +613,9 @@ bool BuildCardSectionNode(const LayoutCardConfig& card, bool includeTitleLeaf, L
     return true;
 }
 
-const LayoutEditTreeLeaf*
-    FindLayoutEditTreeLeafRecursive(const std::vector<LayoutEditTreeNode>& nodes, const LayoutEditFocusKey& focusKey)
-{
+const LayoutEditTreeLeaf* FindLayoutEditTreeLeafRecursive(
+    const std::vector<LayoutEditTreeNode>& nodes, const LayoutEditFocusKey& focusKey
+) {
     for (const auto& node : nodes) {
         if (node.leaf.has_value() && MatchesLayoutEditFocusKey(node.leaf->focusKey, focusKey)) {
             return &(*node.leaf);
@@ -639,9 +639,9 @@ bool NodeMatchesFilter(const LayoutEditTreeNode& node, std::string_view loweredQ
     return loweredLocation.find(loweredQuery) != std::string::npos;
 }
 
-std::vector<LayoutEditTreeNode>
-    FilterNodes(const std::vector<LayoutEditTreeNode>& nodes, std::string_view loweredQuery, bool forceExpand)
-{
+std::vector<LayoutEditTreeNode> FilterNodes(
+    const std::vector<LayoutEditTreeNode>& nodes, std::string_view loweredQuery, bool forceExpand
+) {
     std::vector<LayoutEditTreeNode> filtered;
     for (const auto& node : nodes) {
         LayoutEditTreeNode candidate = node;

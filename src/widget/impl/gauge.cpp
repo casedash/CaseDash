@@ -21,9 +21,9 @@ double MinimumGaugeSegmentSweep(double totalSweep, int segmentCount) {
     return (std::min)(0.25, totalSweep / static_cast<double>(segmentCount));
 }
 
-GaugeSegmentLayout
-    ComputeGaugeSegmentLayout(double requestedSweep, int requestedSegmentCount, double requestedSegmentGap)
-{
+GaugeSegmentLayout ComputeGaugeSegmentLayout(
+    double requestedSweep, int requestedSegmentCount, double requestedSegmentGap
+) {
     GaugeSegmentLayout layout;
     layout.segmentCount = (std::max)(1, requestedSegmentCount);
     layout.totalSweep = std::clamp(requestedSweep, 0.0, 360.0);

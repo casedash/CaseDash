@@ -101,9 +101,9 @@ std::optional<std::string> GetSwitchValue(const CommandLineArguments& arguments,
     return std::nullopt;
 }
 
-std::optional<CommandLineColonSwitchValue>
-    GetColonSwitchValueWithIndex(const CommandLineArguments& arguments, std::string_view target)
-{
+std::optional<CommandLineColonSwitchValue> GetColonSwitchValueWithIndex(
+    const CommandLineArguments& arguments, std::string_view target
+) {
     for (size_t i = 1; i < arguments.size(); ++i) {
         const std::string& argument = arguments[i];
         if (

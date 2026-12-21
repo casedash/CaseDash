@@ -239,9 +239,9 @@ public:
         };
     }
 
-    LayoutEditAnchorBinding
-        MakeMetricTextBinding(const WidgetLayout& widget, std::string_view metricId, int anchorId) const override
-    {
+    LayoutEditAnchorBinding MakeMetricTextBinding(
+        const WidgetLayout& widget, std::string_view metricId, int anchorId
+    ) const override {
         return LayoutEditAnchorBinding{
             LayoutEditAnchorKey{
                 LayoutEditWidgetIdentity{widget.cardId, widget.editCardId, widget.nodePath},
@@ -263,9 +263,9 @@ public:
         return sampleValueText_;
     }
 
-    std::optional<MetricListReorderOverlayState>
-        ActiveMetricListReorderDrag(const LayoutEditWidgetIdentity&) const override
-    {
+    std::optional<MetricListReorderOverlayState> ActiveMetricListReorderDrag(
+        const LayoutEditWidgetIdentity&
+    ) const override {
         return std::nullopt;
     }
 

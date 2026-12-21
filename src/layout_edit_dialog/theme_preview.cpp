@@ -148,9 +148,9 @@ std::vector<ThemePreviewPixelCacheEntry>& ThemePreviewPixelCache() {
     return cache;
 }
 
-const std::vector<uint32_t>&
-    CachedThemePreviewPixels(int width, int height, int dpi, uint32_t systemFace, const ThemeConfig& theme)
-{
+const std::vector<uint32_t>& CachedThemePreviewPixels(
+    int width, int height, int dpi, uint32_t systemFace, const ThemeConfig& theme
+) {
     ThemePreviewPixelCacheKey key{
         width, height, dpi, systemFace, theme.background.ToRgba(), theme.foreground.ToRgba(), theme.accent.ToRgba()
     };

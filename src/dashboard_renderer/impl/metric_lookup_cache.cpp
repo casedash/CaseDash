@@ -12,9 +12,9 @@ size_t MetricLookupCacheSlot(std::string_view key) { return StableStringHash(key
 
 }  // namespace
 
-const MetricDefinitionConfig*
-    MetricLookupCache::FindDefinition(const MetricsSectionConfig& metrics, std::string_view metricRef) const
-{
+const MetricDefinitionConfig* MetricLookupCache::FindDefinition(
+    const MetricsSectionConfig& metrics, std::string_view metricRef
+) const {
     MetricDefinitionCacheEntry& entry = definitions_[MetricLookupCacheSlot(metricRef)];
     if (entry.occupied && std::string_view(entry.key) == metricRef) {
         return entry.definition;
@@ -26,9 +26,9 @@ const MetricDefinitionConfig*
     return definition;
 }
 
-const std::string&
-    MetricLookupCache::ResolveSampleValueText(const MetricsSectionConfig& metrics, std::string_view metricRef) const
-{
+const std::string& MetricLookupCache::ResolveSampleValueText(
+    const MetricsSectionConfig& metrics, std::string_view metricRef
+) const {
     MetricSampleValueTextCacheEntry& entry = sampleValueTexts_[MetricLookupCacheSlot(metricRef)];
     if (entry.occupied && std::string_view(entry.key) == metricRef) {
         return entry.text;

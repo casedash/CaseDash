@@ -461,9 +461,9 @@ void DashboardShellUi::SyncLayoutEditDialogSelection(
     }
 }
 
-std::optional<DashboardShellUi::UnsavedLayoutEditAction>
-    DashboardShellUi::PromptForUnsavedLayoutEditChanges(UnsavedLayoutEditPrompt prompt) const
-{
+std::optional<DashboardShellUi::UnsavedLayoutEditAction> DashboardShellUi::PromptForUnsavedLayoutEditChanges(
+    UnsavedLayoutEditPrompt prompt
+) const {
     DashboardShellUiModalScope scopedModalUi(const_cast<DashboardShellUi&> (*this));
     UnsavedLayoutEditDialogState state;
     state.app = &app_;

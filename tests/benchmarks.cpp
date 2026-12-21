@@ -1196,9 +1196,9 @@ int RunFormatAllBenchmarkCommand(size_t iterations, double renderScale) {
     return 0;
 }
 
-LayoutSwitchBenchTotals
-    RunLayoutSwitchBenchmark(BenchmarkHost& host, const std::vector<std::string>& layoutNames, size_t iterations)
-{
+LayoutSwitchBenchTotals RunLayoutSwitchBenchmark(
+    BenchmarkHost& host, const std::vector<std::string>& layoutNames, size_t iterations
+) {
     LayoutSwitchBenchTotals totals{};
     if (layoutNames.empty() || iterations == 0) {
         return totals;
@@ -1278,9 +1278,9 @@ AnimationBenchTotals RunAnimationFrameBenchmark(DashboardPresentationFrame frame
     return totals;
 }
 
-SnapshotHandoffBenchTotals
-    RunSnapshotHandoffBenchmark(DashboardRenderer& renderer, TelemetryCollector& telemetry, size_t iterations)
-{
+SnapshotHandoffBenchTotals RunSnapshotHandoffBenchmark(
+    DashboardRenderer& renderer, TelemetryCollector& telemetry, size_t iterations
+) {
     SnapshotHandoffBenchTotals totals{};
     if (iterations == 0) {
         return totals;
@@ -1325,9 +1325,9 @@ SnapshotHandoffBenchTotals
     return totals;
 }
 
-ThemeChangeBenchTotals
-    RunThemeChangeBenchmark(BenchmarkHost& host, const std::vector<std::string>& themeNames, size_t iterations)
-{
+ThemeChangeBenchTotals RunThemeChangeBenchmark(
+    BenchmarkHost& host, const std::vector<std::string>& themeNames, size_t iterations
+) {
     ThemeChangeBenchTotals totals{};
     if (themeNames.empty() || iterations == 0) {
         return totals;

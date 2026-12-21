@@ -46,9 +46,9 @@ void DrawWidgetPillBarTrack(Renderer& renderer, const RenderRect& rect) {
     FillPill(renderer, rect, RenderColorId::Track);
 }
 
-std::optional<RenderRect>
-    WidgetPillBarPeakMarkerRect(const Renderer& renderer, const RenderRect& rect, const ScalarFillSample& sample)
-{
+std::optional<RenderRect> WidgetPillBarPeakMarkerRect(
+    const Renderer& renderer, const RenderRect& rect, const ScalarFillSample& sample
+) {
     const int width = rect.Width();
     const int height = rect.Height();
     if (width <= 0 || height <= 0 || !sample.peakRatio.has_value()) {
@@ -64,9 +64,9 @@ std::optional<RenderRect>
     return RenderRect{markerLeft, rect.top, markerLeft + markerWidth, rect.bottom};
 }
 
-std::optional<RenderRect>
-    DrawWidgetPillBarAnimated(Renderer& renderer, const RenderRect& rect, const ScalarFillSample& sample)
-{
+std::optional<RenderRect> DrawWidgetPillBarAnimated(
+    Renderer& renderer, const RenderRect& rect, const ScalarFillSample& sample
+) {
     const int width = rect.Width();
     const int height = rect.Height();
     if (width <= 0 || height <= 0 || !sample.valueRatio.has_value()) {
@@ -101,9 +101,9 @@ std::optional<RenderRect> DrawWidgetPillBar(
     return DrawWidgetPillBar(renderer, rect, sample);
 }
 
-std::optional<RenderRect>
-    DrawWidgetPillBar(WidgetHost& renderer, const RenderRect& rect, const ScalarFillSample& sample)
-{
+std::optional<RenderRect> DrawWidgetPillBar(
+    WidgetHost& renderer, const RenderRect& rect, const ScalarFillSample& sample
+) {
     DrawWidgetPillBarTrack(renderer.Renderer(), rect);
     return DrawWidgetPillBarAnimated(renderer.Renderer(), rect, sample);
 }

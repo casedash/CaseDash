@@ -373,9 +373,9 @@ void WriteValidationFailureTrace(
     fclose(traceFile);
 }
 
-DiagnosticsValidationResult
-    DiagnosticsValidationFailure(const DiagnosticsOptions& options, std::string reason, std::string message)
-{
+DiagnosticsValidationResult DiagnosticsValidationFailure(
+    const DiagnosticsOptions& options, std::string reason, std::string message
+) {
     WriteValidationFailureTrace(options, reason, message);
     DiagnosticsValidationResult result;
     result.ok = false;
@@ -613,9 +613,9 @@ DiagnosticsOptions GetDiagnosticsOptions(const CommandLineArguments& commandLine
     return options;
 }
 
-DiagnosticsValidationResult
-    ValidateDiagnosticsOptions(const DiagnosticsOptions& options, DiagnosticsOutputHandlers handlers)
-{
+DiagnosticsValidationResult ValidateDiagnosticsOptions(
+    const DiagnosticsOptions& options, DiagnosticsOutputHandlers handlers
+) {
     if (options.hasInvalidTracePrefixFilter) {
         const std::string prefixNames = Trace::PrefixNamesText();
         std::string message = FormatText(

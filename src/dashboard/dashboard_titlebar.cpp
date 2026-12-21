@@ -27,9 +27,9 @@ int NonNegativeMargin(LONG value) { return static_cast<int>(std::max<LONG>(0, va
 
 }  // namespace
 
-DashboardTitlebarFrameMargins
-    DashboardTitlebarFrameMarginsFromAdjustedRect(const RECT& adjustedRect, int clientWidth, int clientHeight)
-{
+DashboardTitlebarFrameMargins DashboardTitlebarFrameMarginsFromAdjustedRect(
+    const RECT& adjustedRect, int clientWidth, int clientHeight
+) {
     return DashboardTitlebarFrameMargins{
         NonNegativeMargin(-adjustedRect.left),
         NonNegativeMargin(-adjustedRect.top),
@@ -38,9 +38,9 @@ DashboardTitlebarFrameMargins
     };
 }
 
-DashboardTitlebarGeometry
-    ResolveDashboardTitlebarFrameGeometry(const RECT& dashboardClientRect, DashboardTitlebarFrameMargins margins)
-{
+DashboardTitlebarGeometry ResolveDashboardTitlebarFrameGeometry(
+    const RECT& dashboardClientRect, DashboardTitlebarFrameMargins margins
+) {
     DashboardTitlebarGeometry geometry;
     if (!IsRectUsable(dashboardClientRect) || margins.top <= 0) {
         return geometry;
@@ -145,9 +145,9 @@ DashboardTitlebarResizeHitRects ResolveDashboardTitlebarResizeHitRects(const REC
     return hitRects;
 }
 
-DashboardTitlebarControlLayout
-    ResolveDashboardTitlebarControlLayout(const RECT& clientRect, const DashboardTitlebarControlMetrics& metrics)
-{
+DashboardTitlebarControlLayout ResolveDashboardTitlebarControlLayout(
+    const RECT& clientRect, const DashboardTitlebarControlMetrics& metrics
+) {
     DashboardTitlebarControlLayout layout;
     if (
         !IsRectUsable(clientRect) ||

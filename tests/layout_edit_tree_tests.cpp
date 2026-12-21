@@ -83,9 +83,9 @@ std::vector<std::string> ChildLabels(const LayoutEditTreeNode& node) {
     return labels;
 }
 
-const LayoutEditTreeNode*
-    FindNodeForLeaf(const std::vector<LayoutEditTreeNode>& nodes, const LayoutEditTreeLeaf* targetLeaf)
-{
+const LayoutEditTreeNode* FindNodeForLeaf(
+    const std::vector<LayoutEditTreeNode>& nodes, const LayoutEditTreeLeaf* targetLeaf
+) {
     for (const LayoutEditTreeNode& node : nodes) {
         if (node.leaf.has_value() && &(*node.leaf) == targetLeaf) {
             return &node;

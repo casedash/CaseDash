@@ -368,9 +368,9 @@ bool DisplayPlacementTargetMatchesRect(const DisplayPlacementTarget& target, con
     return RectsEqual(target.targetClientRect, rect);
 }
 
-DisplayPlacementSchematicGeometry
-    ComputeDisplayPlacementSchematicGeometry(const DisplayMenuOption& option, const RECT& bounds)
-{
+DisplayPlacementSchematicGeometry ComputeDisplayPlacementSchematicGeometry(
+    const DisplayMenuOption& option, const RECT& bounds
+) {
     DisplayPlacementSchematicGeometry geometry;
     const int monitorWidth = RectWidth(option.monitorRect);
     const int monitorHeight = RectHeight(option.monitorRect);
@@ -561,9 +561,9 @@ bool ShouldClearPreviousDisplayWallpaper(
     return ShouldClearCommittedDisplayWallpaper(previousOwner, nextOwner);
 }
 
-std::optional<DisplayWallpaperOwner>
-    ResolveCommittedDisplayWallpaperOwner(const AppConfig& config, const std::optional<TargetMonitorInfo>& monitor)
-{
+std::optional<DisplayWallpaperOwner> ResolveCommittedDisplayWallpaperOwner(
+    const AppConfig& config, const std::optional<TargetMonitorInfo>& monitor
+) {
     if (config.display.wallpaper.empty() || !monitor.has_value() || config.display.position != LogicalPointConfig{}) {
         return std::nullopt;
     }
@@ -585,9 +585,9 @@ std::optional<DisplayWallpaperOwner> ResolveCommittedDisplayWallpaperOwner(const
     return ResolveCommittedDisplayWallpaperOwner(config, FindTargetMonitor(config.display.monitorName));
 }
 
-AppConfig
-    NormalizeCommittedDisplayWallpaperConfig(const AppConfig& config, const std::optional<TargetMonitorInfo>& monitor)
-{
+AppConfig NormalizeCommittedDisplayWallpaperConfig(
+    const AppConfig& config, const std::optional<TargetMonitorInfo>& monitor
+) {
     AppConfig normalized = config;
     if (!ResolveCommittedDisplayWallpaperOwner(normalized, monitor).has_value()) {
         normalized.display.wallpaper.clear();

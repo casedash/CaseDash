@@ -142,9 +142,9 @@ bool HasPriorTargetType(
     return false;
 }
 
-std::vector<LayoutEditWidgetRegion>
-    CollectSimilarityIndicatorWidgets(const LayoutEditActiveRegions& regions, LayoutGuideAxis axis)
-{
+std::vector<LayoutEditWidgetRegion> CollectSimilarityIndicatorWidgets(
+    const LayoutEditActiveRegions& regions, LayoutGuideAxis axis
+) {
     // Size: scan the already-small result list; separate seen-key vectors measured larger.
     std::vector<LayoutEditWidgetRegion> widgets;
     for (const LayoutEditActiveRegion& region : regions) {
@@ -225,9 +225,9 @@ const LayoutEditGapAnchor* HitTestGapEditAnchor(const LayoutEditActiveRegions& r
     return bestAnchor;
 }
 
-const LayoutEditAnchorRegion*
-    HitTestEditableAnchorTarget(const LayoutEditActiveRegions& regions, RenderPoint clientPoint)
-{
+const LayoutEditAnchorRegion* HitTestEditableAnchorTarget(
+    const LayoutEditActiveRegions& regions, RenderPoint clientPoint
+) {
     const LayoutEditAnchorRegion* bestRegion = nullptr;
     long long bestArea = (std::numeric_limits<long long>::max)();
     for (auto it = regions.rbegin(); it != regions.rend(); ++it) {
@@ -247,9 +247,9 @@ const LayoutEditAnchorRegion*
     return bestRegion;
 }
 
-const LayoutEditAnchorRegion*
-    HitTestEditableAnchorHandle(const LayoutEditActiveRegions& regions, RenderPoint clientPoint)
-{
+const LayoutEditAnchorRegion* HitTestEditableAnchorHandle(
+    const LayoutEditActiveRegions& regions, RenderPoint clientPoint
+) {
     const LayoutEditAnchorRegion* bestRegion = nullptr;
     int bestPriority = 0;
     for (auto it = regions.rbegin(); it != regions.rend(); ++it) {
@@ -293,9 +293,9 @@ const LayoutEditColorRegion* HitTestEditableColorRegion(const LayoutEditActiveRe
     return bestRegion;
 }
 
-const LayoutEditAnchorRegion*
-    FindEditableAnchorRegion(const LayoutEditActiveRegions& regions, const LayoutEditAnchorKey& key)
-{
+const LayoutEditAnchorRegion* FindEditableAnchorRegion(
+    const LayoutEditActiveRegions& regions, const LayoutEditAnchorKey& key
+) {
     for (const LayoutEditActiveRegion& region : regions) {
         if (!IsAnchorHandleKind(region.kind) && !IsAnchorTargetKind(region.kind)) {
             continue;
@@ -341,9 +341,9 @@ const LayoutEditGuide* FindLayoutEditGuide(const LayoutEditActiveRegions& region
     return nullptr;
 }
 
-const LayoutEditWidgetGuide*
-    FindWidgetEditGuide(const LayoutEditActiveRegions& regions, const LayoutEditWidgetGuide& guide)
-{
+const LayoutEditWidgetGuide* FindWidgetEditGuide(
+    const LayoutEditActiveRegions& regions, const LayoutEditWidgetGuide& guide
+) {
     for (const LayoutEditActiveRegion& region : regions) {
         if (region.kind != LayoutEditActiveRegionKind::WidgetGuide) {
             continue;
@@ -481,9 +481,9 @@ LayoutEditHoverResolution ResolveLayoutEditHover(const LayoutEditActiveRegions& 
     return resolution;
 }
 
-std::vector<LayoutGuideSnapCandidate>
-    CollectLayoutGuideSnapCandidates(const LayoutEditActiveRegions& regions, const LayoutEditGuide& guide)
-{
+std::vector<LayoutGuideSnapCandidate> CollectLayoutGuideSnapCandidates(
+    const LayoutEditActiveRegions& regions, const LayoutEditGuide& guide
+) {
     std::vector<LayoutEditWidgetRegion> allWidgets = CollectSimilarityIndicatorWidgets(regions, guide.axis);
     std::vector<LayoutGuideSnapCandidate> candidates;
     for (const LayoutEditWidgetRegion& affected : allWidgets) {

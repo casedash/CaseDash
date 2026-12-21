@@ -426,9 +426,9 @@ void DashboardLayoutResolver::RegisterStaticColorEditRegion(LayoutEditParameter 
     staticColorEditRegions_.push_back(std::move(region));
 }
 
-void
-    DashboardLayoutResolver::RegisterDynamicColorEditRegion(LayoutEditParameter parameter, const RenderRect& targetRect)
-{
+void DashboardLayoutResolver::RegisterDynamicColorEditRegion(
+    LayoutEditParameter parameter, const RenderRect& targetRect
+) {
     if (!dynamicAnchorRegistrationEnabled_ || !IsColorEditParameter(parameter) || targetRect.IsEmpty()) {
         return;
     }
@@ -830,9 +830,9 @@ int DashboardLayoutResolver::PreferredNodeHeight(
     return preferredHeight;
 }
 
-const DashboardLayoutResolver::ParsedWidgetInfo*
-    DashboardLayoutResolver::FindParsedWidgetInfo(const DashboardRenderer& renderer, const LayoutNodeConfig& node) const
-{
+const DashboardLayoutResolver::ParsedWidgetInfo* DashboardLayoutResolver::FindParsedWidgetInfo(
+    const DashboardRenderer& renderer, const LayoutNodeConfig& node
+) const {
     if (DashboardRenderer::IsContainerNode(node)) {
         return nullptr;
     }

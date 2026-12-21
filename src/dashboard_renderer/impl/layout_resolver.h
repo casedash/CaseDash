@@ -137,10 +137,12 @@ public:
 private:
     friend class DashboardRenderer;
     friend class DashboardLayoutEditOverlayRenderer;
-    friend std::vector<LayoutGuideSheetCardSummary>
-        CollectLayoutGuideSheetCardSummaries(const DashboardRenderer& renderer);
-    friend void
-        BeginLayoutGuideSheetDynamicArtifacts(DashboardRenderer& renderer, const DashboardOverlayState& overlayState);
+    friend std::vector<LayoutGuideSheetCardSummary> CollectLayoutGuideSheetCardSummaries(
+        const DashboardRenderer& renderer
+    );
+    friend void BeginLayoutGuideSheetDynamicArtifacts(
+        DashboardRenderer& renderer, const DashboardOverlayState& overlayState
+    );
     friend void EndLayoutGuideSheetDynamicArtifacts(DashboardRenderer& renderer);
     friend void DrawLayoutGuideSheetCard(
         DashboardRenderer& renderer,

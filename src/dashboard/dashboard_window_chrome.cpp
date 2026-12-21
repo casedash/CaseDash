@@ -107,9 +107,9 @@ DashboardTitlebarPalette ResolveDashboardTitlebarPaletteFromBaseColors(COLORREF 
     );
 }
 
-DashboardTitlebarPalette
-    ResolveDashboardTitlebarPaletteFromBaseColors(COLORREF background, COLORREF text, COLORREF selectedBackground)
-{
+DashboardTitlebarPalette ResolveDashboardTitlebarPaletteFromBaseColors(
+    COLORREF background, COLORREF text, COLORREF selectedBackground
+) {
     DashboardTitlebarPalette palette;
     palette.background = background;
     palette.text = text;
