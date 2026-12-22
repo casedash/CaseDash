@@ -52,8 +52,9 @@ void RenderPath::MoveTo(RenderPoint point) { PushCommand(RenderPathCommand{Rende
 
 void RenderPath::LineTo(RenderPoint point) { PushCommand(RenderPathCommand{RenderPathCommandType::LineTo, point, {}}); }
 
-void RenderPath::ArcTo(RenderPoint center, int radiusX, int radiusY, double startAngleDegrees, double sweepAngleDegrees)
-{
+void RenderPath::ArcTo(
+    RenderPoint center, int radiusX, int radiusY, double startAngleDegrees, double sweepAngleDegrees
+) {
     RenderPathCommand command;
     command.type = RenderPathCommandType::ArcTo;
     command.arc = RenderPathArc{center, radiusX, radiusY, startAngleDegrees, sweepAngleDegrees};

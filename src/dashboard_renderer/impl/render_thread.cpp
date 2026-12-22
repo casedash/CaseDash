@@ -344,8 +344,9 @@ bool DashboardRenderThread::RenderFrameOffscreen(Renderer& renderer, DashboardPr
     return rendered;
 }
 
-void DashboardRenderThread::DrawFrameForCurrentTarget(Renderer& renderer, const DashboardPresentationFrame& frame) const
-{
+void DashboardRenderThread::DrawFrameForCurrentTarget(
+    Renderer& renderer, const DashboardPresentationFrame& frame
+) const {
     DrawFrame(renderer, nullptr, frame, DashboardAnimationTimeline::Clock::now());
 }
 

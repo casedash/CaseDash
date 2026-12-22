@@ -857,8 +857,9 @@ bool DashboardShellUi::ApplyWeightPreview(const LayoutWeightEditKey& key, int fi
     return app_.ApplyLayoutGuideAdjacentWeights(target, key.separatorIndex, firstWeight, secondWeight);
 }
 
-void DashboardShellUi::UpdateLayoutEditSelectionHighlight(const std::optional<LayoutEditSelectionHighlight>& highlight)
-{
+void DashboardShellUi::UpdateLayoutEditSelectionHighlight(
+    const std::optional<LayoutEditSelectionHighlight>& highlight
+) {
     app_.rendererDashboardOverlayState_.selectedTreeHighlight.reset();
     if (highlight.has_value()) {
         app_.rendererDashboardOverlayState_.selectedTreeHighlight.emplace(*highlight);

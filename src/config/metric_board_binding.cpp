@@ -39,8 +39,9 @@ std::optional<BoardMetricBindingTarget> ResolveMetricBoardBindingTarget(std::str
     return std::nullopt;
 }
 
-bool ShouldExposeMetricBoardBinding(std::string_view metricId, const std::vector<MetricBoardBindingUse>& activeBindings)
-{
+bool ShouldExposeMetricBoardBinding(
+    std::string_view metricId, const std::vector<MetricBoardBindingUse>& activeBindings
+) {
     const auto target = ResolveMetricBoardBindingTarget(metricId);
     if (!target.has_value()) {
         return false;

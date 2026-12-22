@@ -3,8 +3,9 @@
 #include <algorithm>
 #include <utility>
 
-std::vector<NamedScalarMetric> CreateRequestedBoardMetrics(const std::vector<std::string>& names, ScalarMetricUnit unit)
-{
+std::vector<NamedScalarMetric> CreateRequestedBoardMetrics(
+    const std::vector<std::string>& names, ScalarMetricUnit unit
+) {
     std::vector<NamedScalarMetric> metrics;
     metrics.reserve(names.size());
     for (const auto& name : names) {

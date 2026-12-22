@@ -558,8 +558,9 @@ void AssignTrimmedColonSwitchValue(
     }
 }
 
-DiagnosticsOptions GetDiagnosticsOptions(const CommandLineArguments& commandLine, DiagnosticsCommandLineTracker tracker)
-{
+DiagnosticsOptions GetDiagnosticsOptions(
+    const CommandLineArguments& commandLine, DiagnosticsCommandLineTracker tracker
+) {
     DiagnosticsOptions options;
     ApplyDiagnosticsPlainSwitches(options, commandLine, tracker);
     ApplyDiagnosticsPathSwitches(options, commandLine, tracker);
@@ -812,8 +813,9 @@ void DiagnosticsSession::WriteTraceMarker(TracePrefix prefix, ResourceStringId t
 
 void DiagnosticsSession::WriteTraceMarker(TracePrefix prefix, const std::string& text) { trace_.Write(prefix, text); }
 
-void DiagnosticsSession::WriteTraceMarkerWithDetail(TracePrefix prefix, ResourceStringId text, std::string_view detail)
-{
+void DiagnosticsSession::WriteTraceMarkerWithDetail(
+    TracePrefix prefix, ResourceStringId text, std::string_view detail
+) {
     if (detail.empty()) {
         WriteTraceMarker(prefix, text);
         return;

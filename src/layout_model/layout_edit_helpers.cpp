@@ -200,8 +200,9 @@ bool MatchesLayoutEditSelectionHighlight(
     return focusKey != nullptr && MatchesLayoutEditFocusKey(*focusKey, key);
 }
 
-bool MatchesLayoutEditSelectionHighlight(const LayoutEditSelectionHighlight& highlight, const LayoutEditAnchorKey& key)
-{
+bool MatchesLayoutEditSelectionHighlight(
+    const LayoutEditSelectionHighlight& highlight, const LayoutEditAnchorKey& key
+) {
     const auto* focusKey = std::get_if<LayoutEditFocusKey>(&highlight);
     return focusKey != nullptr && MatchesLayoutEditFocusKey(*focusKey, key);
 }

@@ -919,8 +919,9 @@ void AppendLenovoGameZoneWmiFans(Trace& trace, LenovoSensorSnapshot& snapshot) {
     snapshot.success = snapshot.success || HasAvailableFanReading(snapshot);
 }
 
-std::vector<NamedScalarMetric> CreateRawMetrics(const std::vector<BoardSensorReading>& readings, ScalarMetricUnit unit)
-{
+std::vector<NamedScalarMetric> CreateRawMetrics(
+    const std::vector<BoardSensorReading>& readings, ScalarMetricUnit unit
+) {
     std::vector<NamedScalarMetric> metrics;
     metrics.reserve(readings.size());
     for (const BoardSensorReading& reading : readings) {
@@ -1241,8 +1242,9 @@ private:
         AppendDiagnosticsSuffix(diagnostics_, "gamezone_fans", gameZoneDiagnostics);
     }
 
-    void ApplyDriverPermissionRequiredSample(BoardVendorTelemetrySample& sample, const std::string& serviceDiagnostics)
-    {
+    void ApplyDriverPermissionRequiredSample(
+        BoardVendorTelemetrySample& sample, const std::string& serviceDiagnostics
+    ) {
         diagnostics_ = FormatText(
             RES_STR(
                 "Lenovo Diagnostics Driver requires administrator privileges without CashDashService. service=\"%s\""

@@ -357,8 +357,9 @@ TelemetryDump BuildSyntheticTelemetryDump(uint64_t tick) {
     return dump;
 }
 
-void UpdateSyntheticTelemetryDump(TelemetryDump& dump, uint64_t tick, const RetainedHistoryStore& retainedHistoryStore)
-{
+void UpdateSyntheticTelemetryDump(
+    TelemetryDump& dump, uint64_t tick, const RetainedHistoryStore& retainedHistoryStore
+) {
     SystemSnapshot& snapshot = dump.snapshot;
 
     snapshot.cpu.loadPercent = SyntheticHistoryValue(SyntheticScalarSampleTick(tick), kCpuLoadHistory);

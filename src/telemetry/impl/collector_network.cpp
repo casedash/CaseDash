@@ -104,8 +104,9 @@ int PreferredAdapterMatchRank(
         1 : 0;
 }
 
-bool IsAutomaticNetworkCandidatePreferred(const NetworkCandidateState& candidate, const NetworkCandidateState* selected)
-{
+bool IsAutomaticNetworkCandidatePreferred(
+    const NetworkCandidateState& candidate, const NetworkCandidateState* selected
+) {
     if (selected == nullptr) {
         return true;
     }

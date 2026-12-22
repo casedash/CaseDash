@@ -87,8 +87,9 @@ public:
     bool loaded = false;
 };
 
-bool InitializeGigabyteRuntime(GigabyteRuntimeContext^ context, const char* sivDirectory, GigabyteSivCaptureSink& sink)
-{
+bool InitializeGigabyteRuntime(
+    GigabyteRuntimeContext^ context, const char* sivDirectory, GigabyteSivCaptureSink& sink
+) {
     if (context->loaded) {
         return true;
     }

@@ -281,8 +281,9 @@ void DashboardController::SyncRenderer(DashboardShellHost& shell, bool showLayou
     }
 }
 
-__declspec(noinline) bool DashboardController::FinishConfigMutation(DashboardShellHost& shell, bool refreshThemedIcons)
-{
+__declspec(noinline) bool DashboardController::FinishConfigMutation(
+    DashboardShellHost& shell, bool refreshThemedIcons
+) {
     // Size: many cold config appliers end with this same UI refresh tail; keep it out of each caller.
     SyncRenderer(shell, state_.isEditingLayout, refreshThemedIcons);
     shell.InvalidateShell();

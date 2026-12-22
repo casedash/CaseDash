@@ -131,8 +131,9 @@ public:
         return true;
     }
 
-    bool DrawToBitmap(RenderBitmap& bitmap, int width, int height, RenderBitmapClear, const DrawCallback& draw) override
-    {
+    bool DrawToBitmap(
+        RenderBitmap& bitmap, int width, int height, RenderBitmapClear, const DrawCallback& draw
+    ) override {
         bitmap.width = width;
         bitmap.height = height;
         bitmap.storage = RenderBitmapStorage::Generic;

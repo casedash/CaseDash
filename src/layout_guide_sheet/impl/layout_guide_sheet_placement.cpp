@@ -385,37 +385,37 @@ LayoutGuideSheetPlacementResult PlaceLayoutGuideSheetCallouts(
         return width;
     };
 
-    const auto
-        computeBlockForColumns = [&](const CardCalloutColumns& columns, const LayoutGuideSheetCardPlacement& placement)
-        {
-            BlockLayout block;
-            block.itemHeight = placement.sourceRect.Height();
-            block.itemWidth = placement.sourceRect.Width();
-            block.leftWidth = widestBubbleWidthFor(columns.left);
-            block.rightWidth = widestBubbleWidthFor(columns.right);
-            const int topWidth = widestBubbleWidthFor(columns.top);
-            const int bottomWidth = widestBubbleWidthFor(columns.bottom);
-            const int topHeight = stackedHeight(columns.top);
-            const int bottomHeight = stackedHeight(columns.bottom);
-            const int topProtrusion = topHeight > 0 ? topHeight + style.calloutGap : 0;
-            const int bottomProtrusion = bottomHeight > 0 ? bottomHeight + style.calloutGap : 0;
-            block.itemX = block.leftWidth > 0 ? block.leftWidth + style.calloutGap : 0;
-            const int sideStackHeight = std::max(stackedHeight(columns.left), stackedHeight(columns.right));
-            const int sideAbove = std::max(0, (sideStackHeight - block.itemHeight) / 2);
-            const int sideBelow = std::max(0, sideStackHeight - block.itemHeight - sideAbove);
-            block.itemY = std::max(topProtrusion, sideAbove);
-            block.height = block.itemY + block.itemHeight + std::max(bottomProtrusion, sideBelow);
-            block.advanceHeight = block.height;
-            const int mainWidth =
-                block.itemX + block.itemWidth + (block.rightWidth > 0 ? style.calloutGap + block.rightWidth : 0);
-            int topX = block.itemX + (block.itemWidth - topWidth) / 2;
-            int bottomX = block.itemX + (block.itemWidth - bottomWidth) / 2;
-            const int minX = Min3Int(0, topX, bottomX);
-            const int maxX = Max3Int(mainWidth, topX + topWidth, bottomX + bottomWidth);
-            block.itemX -= minX;
-            block.width = maxX - minX;
-            return block;
-        };
+    const auto computeBlockForColumns = [&](
+        const CardCalloutColumns& columns, const LayoutGuideSheetCardPlacement& placement
+    ) {
+        BlockLayout block;
+        block.itemHeight = placement.sourceRect.Height();
+        block.itemWidth = placement.sourceRect.Width();
+        block.leftWidth = widestBubbleWidthFor(columns.left);
+        block.rightWidth = widestBubbleWidthFor(columns.right);
+        const int topWidth = widestBubbleWidthFor(columns.top);
+        const int bottomWidth = widestBubbleWidthFor(columns.bottom);
+        const int topHeight = stackedHeight(columns.top);
+        const int bottomHeight = stackedHeight(columns.bottom);
+        const int topProtrusion = topHeight > 0 ? topHeight + style.calloutGap : 0;
+        const int bottomProtrusion = bottomHeight > 0 ? bottomHeight + style.calloutGap : 0;
+        block.itemX = block.leftWidth > 0 ? block.leftWidth + style.calloutGap : 0;
+        const int sideStackHeight = std::max(stackedHeight(columns.left), stackedHeight(columns.right));
+        const int sideAbove = std::max(0, (sideStackHeight - block.itemHeight) / 2);
+        const int sideBelow = std::max(0, sideStackHeight - block.itemHeight - sideAbove);
+        block.itemY = std::max(topProtrusion, sideAbove);
+        block.height = block.itemY + block.itemHeight + std::max(bottomProtrusion, sideBelow);
+        block.advanceHeight = block.height;
+        const int mainWidth =
+            block.itemX + block.itemWidth + (block.rightWidth > 0 ? style.calloutGap + block.rightWidth : 0);
+        int topX = block.itemX + (block.itemWidth - topWidth) / 2;
+        int bottomX = block.itemX + (block.itemWidth - bottomWidth) / 2;
+        const int minX = Min3Int(0, topX, bottomX);
+        const int maxX = Max3Int(mainWidth, topX + topWidth, bottomX + bottomWidth);
+        block.itemX -= minX;
+        block.width = maxX - minX;
+        return block;
+    };
 
     const auto appendTrialLeaders = [&](
         std::vector<TrialLeader>& leaders,

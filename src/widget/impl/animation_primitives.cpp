@@ -353,8 +353,8 @@ private:
 
 }  // namespace
 
-ScalarFillAnimationState::ScalarFillAnimationState(ScalarFillSample sample) : sample_(SanitizeScalar(std::move(sample)))
-{}
+ScalarFillAnimationState::ScalarFillAnimationState(ScalarFillSample sample) :
+    sample_(SanitizeScalar(std::move(sample))) {}
 
 const ScalarFillSample& ScalarFillAnimationState::Sample() const { return sample_; }
 

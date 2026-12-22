@@ -1243,8 +1243,9 @@ void SetDialogCenteredRowBounds(
     );
 }
 
-int LayoutCheckSliderRow(HWND hwnd, const CheckSliderRowLayout& layout, int top, int checkId, int editId, int sliderId)
-{
+int LayoutCheckSliderRow(
+    HWND hwnd, const CheckSliderRowLayout& layout, int top, int checkId, int editId, int sliderId
+) {
     const int checkHeight = DialogControlHeight(hwnd, checkId);
     const int rowHeight = Max3Int(checkHeight, layout.fieldHeight, layout.sliderHeight);
     SetDialogCenteredRowBounds(hwnd, checkId, layout.labelLeft, top, layout.labelWidth, checkHeight, rowHeight, true);

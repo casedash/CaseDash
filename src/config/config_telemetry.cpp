@@ -81,8 +81,9 @@ void ApplyResolvedTelemetrySelections(AppConfig& config, const ResolvedTelemetry
     }
 }
 
-AppConfig BuildEffectiveRuntimeConfig(const AppConfig& uiConfig, const ResolvedTelemetrySelections& resolvedSelections)
-{
+AppConfig BuildEffectiveRuntimeConfig(
+    const AppConfig& uiConfig, const ResolvedTelemetrySelections& resolvedSelections
+) {
     AppConfig config = uiConfig;
     ApplyResolvedTelemetrySelections(config, resolvedSelections);
     return config;

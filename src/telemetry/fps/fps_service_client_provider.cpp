@@ -73,8 +73,9 @@ const FpsTelemetrySampleOptions& EffectiveOptions(
     return requested.gpuAdapterLuidToken.empty() ? fallback : requested;
 }
 
-std::optional<FpsTelemetrySample> QueryServiceSample(const FpsTelemetrySampleOptions& options, std::string& diagnostics)
-{
+std::optional<FpsTelemetrySample> QueryServiceSample(
+    const FpsTelemetrySampleOptions& options, std::string& diagnostics
+) {
     diagnostics.clear();
     if (!WaitNamedPipeA(kFpsServicePipeName, kPipeConnectTimeoutMs)) {
         diagnostics =

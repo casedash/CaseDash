@@ -80,8 +80,9 @@ public:
         return true;
     }
 
-    bool DrawToBitmap(RenderBitmap& bitmap, int width, int height, RenderBitmapClear, const DrawCallback& draw) override
-    {
+    bool DrawToBitmap(
+        RenderBitmap& bitmap, int width, int height, RenderBitmapClear, const DrawCallback& draw
+    ) override {
         bitmap = LiveLayerBitmap(width, height);
         draw();
         return true;

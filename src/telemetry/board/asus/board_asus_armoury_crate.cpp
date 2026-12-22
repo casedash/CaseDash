@@ -81,8 +81,9 @@ UniqueHandle OpenAsusAtkDevice() {
     ));
 }
 
-bool QueryAsusAtkDsts(HANDLE device, std::uint32_t deviceId, std::uint32_t& status, DWORD& error, DWORD& bytesReturned)
-{
+bool QueryAsusAtkDsts(
+    HANDLE device, std::uint32_t deviceId, std::uint32_t& status, DWORD& error, DWORD& bytesReturned
+) {
     AsusAtkDstsInput input;
     input.deviceId = deviceId;
     status = 0;
@@ -195,8 +196,8 @@ AsusArmouryCrateSnapshot CaptureAsusAtkDriverSensors(Trace& trace) {
 
 class AsusArmouryCrateBoardTelemetryProvider final : public BoardVendorTelemetryProvider {
 public:
-    AsusArmouryCrateBoardTelemetryProvider(Trace& trace, BoardVendorInfo info) : trace_(trace), info_(std::move(info))
-    {}
+    AsusArmouryCrateBoardTelemetryProvider(Trace& trace, BoardVendorInfo info) :
+        trace_(trace), info_(std::move(info)) {}
 
     bool Initialize(const BoardTelemetrySettings& settings) override {
         settings_ = settings;

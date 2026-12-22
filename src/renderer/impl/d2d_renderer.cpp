@@ -350,8 +350,9 @@ Microsoft::WRL::ComPtr<IWICBitmapSource> LoadPngResourceMask(IWICImagingFactory*
     return bitmapSource;
 }
 
-Microsoft::WRL::ComPtr<ID2D1Bitmap> CreatePanelIconAtlasMaskBitmap(ID2D1RenderTarget* target, IWICBitmapSource* source)
-{
+Microsoft::WRL::ComPtr<ID2D1Bitmap> CreatePanelIconAtlasMaskBitmap(
+    ID2D1RenderTarget* target, IWICBitmapSource* source
+) {
     Microsoft::WRL::ComPtr<ID2D1Bitmap> bitmap;
     if (target == nullptr || source == nullptr) {
         return bitmap;

@@ -313,8 +313,9 @@ void MetricListWidget::Draw(WidgetHost& renderer, const WidgetLayout& widget, co
     renderer.Renderer().PopClipRect();
 }
 
-void MetricListWidget::DrawOverlay(WidgetHost& renderer, const WidgetLayout& widget, const MetricSource& metrics) const
-{
+void MetricListWidget::DrawOverlay(
+    WidgetHost& renderer, const WidgetLayout& widget, const MetricSource& metrics
+) const {
     const auto dragState = renderer
         .ActiveMetricListReorderDrag(LayoutEditWidgetIdentity{widget.cardId, widget.editCardId, widget.nodePath});
     if (!dragState.has_value()) {

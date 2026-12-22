@@ -102,8 +102,9 @@ std::optional<std::string> BuildMetricListOrderTooltipLine(
     );
 }
 
-std::optional<std::string> BuildMetricListAddRowTooltipLine(const AppConfig& config, const LayoutNodeFieldEditKey& key)
-{
+std::optional<std::string> BuildMetricListAddRowTooltipLine(
+    const AppConfig& config, const LayoutNodeFieldEditKey& key
+) {
     const LayoutNodeConfig* node = FindLayoutNodeFieldNode(config, key);
     if (node == nullptr || node->name != "metric_list") {
         return std::nullopt;

@@ -202,8 +202,9 @@ bool IsKnownRequestId(uint32_t id) {
 
 }  // namespace
 
-std::vector<char> BuildCashDashServiceRequest(CashDashServiceRequestId id, const FpsTelemetrySampleOptions& fpsOptions)
-{
+std::vector<char> BuildCashDashServiceRequest(
+    CashDashServiceRequestId id, const FpsTelemetrySampleOptions& fpsOptions
+) {
     const std::string name = RequestName(id);
     const uint32_t nameBytes = StringSizeOrMax(name);
     const uint32_t adapterLuidTokenBytes =

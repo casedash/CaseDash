@@ -44,8 +44,9 @@ void AddResourceString(std::vector<ResourceStringLookupEntry>& strings, const ch
     strings.push_back({resource_strings_detail::ResourceStringHash(text, length), text});
 }
 
-std::vector<ResourceStringLookupEntry> BuildResourceStringLookup(const std::vector<ResourceStringLookupEntry>& strings)
-{
+std::vector<ResourceStringLookupEntry> BuildResourceStringLookup(
+    const std::vector<ResourceStringLookupEntry>& strings
+) {
     std::vector<ResourceStringLookupEntry> lookup(ResourceStringLookupSize(strings.size()));
     const std::size_t mask = lookup.size() - 1;
     for (const ResourceStringLookupEntry& string : strings) {

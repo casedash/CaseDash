@@ -415,8 +415,9 @@ void DashboardLayoutResolver::RegisterDynamicTextAnchor(
     }
 }
 
-void DashboardLayoutResolver::RegisterStaticColorEditRegion(LayoutEditParameter parameter, const RenderRect& targetRect)
-{
+void DashboardLayoutResolver::RegisterStaticColorEditRegion(
+    LayoutEditParameter parameter, const RenderRect& targetRect
+) {
     if (!IsColorEditParameter(parameter) || targetRect.IsEmpty()) {
         return;
     }

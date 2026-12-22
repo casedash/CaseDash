@@ -269,8 +269,9 @@ const LayoutEditAnchorRegion* HitTestEditableAnchorHandle(
     return bestRegion;
 }
 
-const LayoutEditColorRegion* HitTestEditableColorRegion(const LayoutEditActiveRegions& regions, RenderPoint clientPoint)
-{
+const LayoutEditColorRegion* HitTestEditableColorRegion(
+    const LayoutEditActiveRegions& regions, RenderPoint clientPoint
+) {
     const LayoutEditColorRegion* bestRegion = nullptr;
     int bestPriority = (std::numeric_limits<int>::max)();
     long long bestArea = (std::numeric_limits<long long>::max)();
@@ -308,8 +309,9 @@ const LayoutEditAnchorRegion* FindEditableAnchorRegion(
     return nullptr;
 }
 
-const LayoutEditGapAnchor* FindGapEditAnchor(const LayoutEditActiveRegions& regions, const LayoutEditGapAnchorKey& key)
-{
+const LayoutEditGapAnchor* FindGapEditAnchor(
+    const LayoutEditActiveRegions& regions, const LayoutEditGapAnchorKey& key
+) {
     for (const LayoutEditActiveRegion& region : regions) {
         if (region.kind != LayoutEditActiveRegionKind::GapHandle) {
             continue;

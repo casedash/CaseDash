@@ -421,8 +421,9 @@ bool LoadOptionalDouble(
     return true;
 }
 
-bool LoadScalarMetricUnit(const DumpValues& values, const std::string& key, ScalarMetricUnit& field, std::string* error)
-{
+bool LoadScalarMetricUnit(
+    const DumpValues& values, const std::string& key, ScalarMetricUnit& field, std::string* error
+) {
     std::string text;
     if (!TryGetValue(values, key, text)) {
         return true;
