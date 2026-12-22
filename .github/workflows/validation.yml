@@ -28,6 +28,25 @@ jobs:
         with:
           submodules: true
 
+      - name: Install clangd for include lint
+        shell: pwsh
+        run: |
+          # The runner's LLVM can lag behind its MSVC STL headers.
+          $version = '23.1.0'
+          $destination = Join-Path $env:GITHUB_WORKSPACE 'build\clangd'
+          New-Item -ItemType Directory -Force -Path $destination | Out-Null
+          $archive = Join-Path $destination "clangd-windows-$version.zip"
+          Invoke-WebRequest "https://github.com/clangd/clangd/releases/download/$version/clangd-windows-$version.zip" -OutFile $archive
+          $expectedHash = '23412a240756a162e7b98a282f36aa2a23a88db5ce16a0cbc4fef7253768c810'
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expectedHash) {
+            throw 'The clangd archive checksum does not match the pinned release.'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $destination -Force
+          $clangd = Join-Path $destination "clangd_$version\bin\clangd.exe"
+          & $clangd --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "CASEDASH_CLANGD=$clangd" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
       - name: Restore vcpkg caches
         id: vcpkg-cache-restore
         uses: actions/cache/restore@v5
