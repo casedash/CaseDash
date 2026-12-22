@@ -97,6 +97,13 @@ function Resolve-ClangdPath {
         [string]$CompileCommandsPath
     )
 
+    if (-not [string]::IsNullOrWhiteSpace($env:CASEDASH_CLANGD)) {
+        if (-not (Test-Path -LiteralPath $env:CASEDASH_CLANGD -PathType Leaf)) {
+            throw "CASEDASH_CLANGD does not name an existing clangd executable: $env:CASEDASH_CLANGD"
+        }
+        return (Resolve-Path -LiteralPath $env:CASEDASH_CLANGD).Path
+    }
+
     $candidates = [System.Collections.Generic.List[string]]::new()
     Add-VsLlvmCandidates -List $candidates -VsRoot $env:VSINSTALLDIR
 

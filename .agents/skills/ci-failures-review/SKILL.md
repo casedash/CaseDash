@@ -18,10 +18,10 @@ Use this skill to investigate a failed workflow from the pull request or failing
 
 2. Identify the failed PR check or run.
    - Treat pull requests as the normal entrypoint for feature-branch validation. Use the available GitHub tooling, usually `gh pr view`, `gh pr checks`, `gh run view`, and `gh run download`.
-   - If the user gives only a branch name, find the open PR for that branch before listing runs. Feature-branch pushes do not start routine `Validation` runs.
+   - If the user gives only a branch name, find an open PR for that branch when present and inspect the current workflow triggers. `Validation` runs on every branch push as well as pull requests targeting `main` and manual dispatch.
    - Record the workflow name, event, PR number when present, base branch, head branch, run id, head commit, failed job, and failed step before editing.
    - For `pull_request` runs, remember that the checked-out code is the PR merge ref by default. Compare both the PR head SHA and the run SHA or merge ref with local `HEAD` and branch status; note when the checkout is ahead of or different from the failed commit.
-   - For `push` runs, expect them primarily on `main` after merge. Do not look for a duplicate feature-branch push run unless the workflow has changed again.
+   - For `push` runs, record the actual head branch; the same commit can have separate feature-branch and `main` runs.
    - Use failed-step logs and uploaded artifacts.
 
 3. Diagnose.
@@ -29,6 +29,7 @@ Use this skill to investigate a failed workflow from the pull request or failing
    - Download uploaded reports when the workflow provides them, such as `clang-include-cleaner-report`.
    - For include-cleaner reports, search the artifact for reportable `warning:` and `error:` lines; ignore queue and completion progress lines unless reportable output remains nearby.
    - Cross-check the reported file against the current worktree before patching because the branch may already be ahead of the failed commit.
+   - When many files report the same MSVC STL compiler-version error, check the selected clangd against the STL requirement before changing source. `CASEDASH_CLANGD` selects the analysis executable; CI pins its compatible release in `.github/workflows/validation.yml`.
    - For include-cleaner reports on Win32 umbrella headers, verify that a direct replacement header is self-contained under the project build before changing source. If a direct Windows SDK header fails or the project policy expects the umbrella include, add a narrow `file|header` entry to the maintained allowlist in `tools/run_clangd_includes.ps1` instead of adding local `NOLINT`.
    - Ignore unrelated dirty work and do not revert changes made by others.
 
@@ -49,7 +50,8 @@ Use this skill to investigate a failed workflow from the pull request or failing
 - `lint.cmd includes changed` runs the normal lint gates before the changed-file include-cleaner slice. If source-policy failures appear there, fix them even when the downloaded CI artifact only reports include diagnostics.
 - `lint.cmd includes` can report source-policy failures in the live log and still upload an include-cleaner report with additional warnings from the same step. Download and search the artifact before assuming the source-policy output is the only actionable failure.
 - PowerShell 7 treats negative `-split` max-substring counts as right-to-left splitting. Release tooling that needs normal line splitting should use max count `0` or omit the max count so CI `pwsh` sees the same chunks as Windows PowerShell.
-- CaseDash validates feature-branch changes through pull requests. A failed PR `Validation` check is the canonical signal to investigate; a same-commit branch-push run is not expected for ordinary feature work.
+- CaseDash validates every branch push and pull requests targeting `main`. Inspect the current workflow before assuming a failed run came from a PR or that another same-commit run covers the same branch.
+- Runner updates can advance MSVC STL headers ahead of the preinstalled LLVM. A report containing repeated `STL1000` compiler-version errors requires a compatible clangd, not include removals or suppressed parse errors. The workflow pins the analysis tool independently of the runner image.
 - When built-in card content is factored into referenced helper cards, layout-edit diagnostics distinguish the rendered placement card id from the edited helper card id. Tests that locate visible content should filter by render `cardId`, while expected config lines should name the helper `[card.<id>]` section that owns the edited layout.
 - When a built-in layout change adds or removes a `!title` card-reference parameter, split assertions for shipped layout expectations from explicit `!title` behavior fixtures so config changes do not silently drop suppression coverage.
 
