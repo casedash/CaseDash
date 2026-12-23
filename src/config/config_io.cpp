@@ -17,8 +17,9 @@ AppConfig LoadRuntimeConfig(const DiagnosticsOptions& options, const ConfigParse
 AppConfig LoadRuntimeConfigWithExtraTemplate(
     const DiagnosticsOptions& options, const ConfigParseContext& context, std::string_view extraTemplate
 ) {
-    AppConfig config = extraTemplate.empty() ? LoadConfig(GetRuntimeConfigPath(), !options.defaultConfig, context) :
-        LoadConfigWithExtraTemplate(GetRuntimeConfigPath(), !options.defaultConfig, context, extraTemplate);
+    AppConfig config = extraTemplate.empty()
+        ? LoadConfig(GetRuntimeConfigPath(), !options.defaultConfig, context)
+        : LoadConfigWithExtraTemplate(GetRuntimeConfigPath(), !options.defaultConfig, context, extraTemplate);
     ApplyDiagnosticsScaleOverride(config, options);
     return config;
 }

@@ -515,8 +515,9 @@ public:
     ZeResult DeviceProperties(ZesDevice device, ZesDeviceProperties& properties) const {
         properties = ZesDeviceProperties{};
         properties.stype = kZesStructureTypeDeviceProperties;
-        const ZeResult sysmanResult = deviceGetProperties_ != nullptr ? deviceGetProperties_(device, &properties) :
-            kZeResultErrorUnsupportedFeature;
+        const ZeResult sysmanResult = deviceGetProperties_ != nullptr
+            ? deviceGetProperties_(device, &properties)
+            : kZeResultErrorUnsupportedFeature;
         if (sysmanResult == kZeResultSuccess || coreDeviceGetProperties_ == nullptr) {
             return sysmanResult;
         }
@@ -900,8 +901,9 @@ public:
             } else {
                 const FpsTelemetrySample fpsSample =
                     fpsProvider_ != nullptr ? fpsProvider_->Sample() : FpsTelemetrySample{};
-                fpsDiagnostics_ = fpsSample.diagnostics.empty() ?
-                    ResourceStringText(RES_STR("Presented FPS ETW provider unavailable.")) : fpsSample.diagnostics;
+                fpsDiagnostics_ = fpsSample.diagnostics.empty()
+                    ? ResourceStringText(RES_STR("Presented FPS ETW provider unavailable."))
+                    : fpsSample.diagnostics;
             }
         } else {
             fpsDiagnostics_ = ResourceStringText(RES_STR("Presented FPS collection not requested by layout."));
@@ -1134,8 +1136,9 @@ private:
     void SelectDevice(ZesDevice device, const ZesDeviceProperties& properties, const char* matchKind) {
         device_ = device;
         sysmanGpuName_ = ResolveGpuName(properties);
-        deviceCoreClockMhz_ = properties.core.coreClockRate > 0 ?
-            std::optional<double>{static_cast<double>(properties.core.coreClockRate)} : std::nullopt;
+        deviceCoreClockMhz_ = properties.core.coreClockRate > 0
+            ? std::optional<double>{static_cast<double>(properties.core.coreClockRate)}
+            : std::nullopt;
         gpuName_ = matchKind != nullptr &&
             std::string_view(matchKind) == "device_id" &&
             adapter_.has_value() &&

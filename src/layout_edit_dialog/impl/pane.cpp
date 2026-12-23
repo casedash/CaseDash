@@ -1021,9 +1021,9 @@ ControlIdList ActiveEditorLabelControls(LayoutEditEditorKind kind, bool showBind
         case LayoutEditEditorKind::Weights:
             return MakeControlIdList(kWeightEditorLabelControls, ARRAYSIZE(kWeightEditorLabelControls));
         case LayoutEditEditorKind::Metric:
-            return showBinding ?
-                MakeControlIdList(kMetricEditorBindingLabelControls, ARRAYSIZE(kMetricEditorBindingLabelControls)) :
-                MakeControlIdList(kMetricEditorLabelControls, ARRAYSIZE(kMetricEditorLabelControls));
+            return showBinding
+                ? MakeControlIdList(kMetricEditorBindingLabelControls, ARRAYSIZE(kMetricEditorBindingLabelControls))
+                : MakeControlIdList(kMetricEditorLabelControls, ARRAYSIZE(kMetricEditorLabelControls));
         case LayoutEditEditorKind::DateTimeFormat:
             return MakeControlIdList(kDateTimeFormatLabelControls, ARRAYSIZE(kDateTimeFormatLabelControls));
         case LayoutEditEditorKind::LayoutSelector:
@@ -2516,8 +2516,9 @@ void LayoutLayoutEditRightPane(LayoutEditDialogState* state, HWND hwnd) {
                 MeasureTextWidthForControl(
                     hwnd,
                     IDC_LAYOUT_EDIT_REVERT,
-                    state->metricListAddRowButton != nullptr ? ReadWindowTextValue(state->metricListAddRowButton) :
-                        std::string("Add row")
+                    state->metricListAddRowButton != nullptr
+                        ? ReadWindowTextValue(state->metricListAddRowButton)
+                        : std::string("Add row")
                 ) +
                     28
             );
@@ -2604,8 +2605,9 @@ void LayoutLayoutEditRightPane(LayoutEditDialogState* state, HWND hwnd) {
 
     if (kind == LayoutEditEditorKind::Font) {
         if (
-            const auto* parameter = state->selectedLeaf != nullptr ?
-                std::get_if<LayoutEditParameter>(&state->selectedLeaf->focusKey) : nullptr;
+            const auto* parameter = state->selectedLeaf != nullptr
+                ? std::get_if<LayoutEditParameter>(&state->selectedLeaf->focusKey)
+                : nullptr;
             parameter != nullptr && state->selectedLeaf->valueFormat == configschema::ValueFormat::FontSpec
         ) {
             const auto font = FindLayoutEditTooltipFontValue(state->dialog->Host().CurrentConfig(), *parameter);
@@ -2640,10 +2642,10 @@ void UpdateLayoutEditActionState(LayoutEditDialogState* state, HWND hwnd) {
     SetDialogControlText(
         hwnd,
         IDC_LAYOUT_EDIT_REVERT,
-        isFontsSection ? "Revert Font Changes" :
-            isThemeSection ? "Revert Theme" :
-            isLayoutSection ? "Revert Layout" :
-            "Revert Field"
+        isFontsSection ? "Revert Font Changes"
+            : isThemeSection ? "Revert Theme"
+            : isLayoutSection ? "Revert Layout"
+            : "Revert Field"
     );
     EnableWindow(GetDlgItem(hwnd, IDC_LAYOUT_EDIT_REVERT), canRevert ? TRUE : FALSE);
 }

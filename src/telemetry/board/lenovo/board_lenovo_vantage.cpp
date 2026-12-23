@@ -998,8 +998,9 @@ std::optional<BoardVendorTelemetrySample> QueryServiceBoardSample(std::string& d
 LenovoSensorSnapshot SnapshotFromServiceSample(const BoardVendorTelemetrySample& sample) {
     LenovoSensorSnapshot snapshot;
     snapshot.success = sample.available;
-    snapshot.diagnostics = sample.diagnostics.empty() ?
-        ResourceStringText(RES_STR("Lenovo Diagnostics Driver service sample completed.")) : sample.diagnostics;
+    snapshot.diagnostics = sample.diagnostics.empty()
+        ? ResourceStringText(RES_STR("Lenovo Diagnostics Driver service sample completed."))
+        : sample.diagnostics;
     snapshot.driverLibrary = sample.driverLibrary.empty() ? kLenovoDirectDriverLibrary : sample.driverLibrary;
     for (const NamedScalarMetric& metric : sample.fans) {
         snapshot.fans.push_back(BoardSensorReading{metric.name, metric.metric.value});

@@ -157,8 +157,9 @@ public:
         }
 
         cachedSample_ = *sample;
-        diagnostics_ = sample->diagnostics.empty() ? ResourceStringText(RES_STR("FPS service provider active.")) :
-            sample->diagnostics;
+        diagnostics_ = sample->diagnostics.empty()
+            ? ResourceStringText(RES_STR("FPS service provider active."))
+            : sample->diagnostics;
         initialized_ = true;
         trace_.WriteFmt(
             TracePrefix::FpsServiceClient, RES_STR("initialize_done diagnostics=\"%s\""), diagnostics_.c_str()

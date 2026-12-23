@@ -196,8 +196,9 @@ void DrawSegmentIndicatorFill(
     RenderColorId accentColor
 ) {
     const double clampedRatio = std::clamp(ratio, 0.0, 1.0);
-    const int filledSegments = clampedRatio > 0.0 ?
-        std::clamp(static_cast<int>(std::ceil(clampedRatio* static_cast<double>(segmentCount))), 1, segmentCount) : 0;
+    const int filledSegments = clampedRatio > 0.0
+        ? std::clamp(static_cast<int>(std::ceil(clampedRatio* static_cast<double>(segmentCount))), 1, segmentCount)
+        : 0;
     int index = segmentCount - 1;
     for (const RenderRect& segmentRect : SegmentIndicatorRects(rect, segmentCount, segmentGap)) {
         if (index < filledSegments) {
@@ -411,10 +412,12 @@ void DriveUsageListWidget::ResolveLayoutState(const WidgetHost& renderer, const 
     layoutState_.visibleRows = static_cast<int>(layoutState_.rowBands.size());
     layoutState_.activityAnchorCenterX = layoutState_.headerColumns.read.left +
         ((std::max)(0, layoutState_.headerColumns.write.right - layoutState_.headerColumns.read.left) / 2);
-    const int firstRowTop = layoutState_.visibleRows > 0 ? static_cast<int>(layoutState_.rowBands.front().top) :
-        static_cast<int>(layoutState_.headerRect.bottom);
-    const int firstRowBottom = layoutState_.visibleRows > 0 ? static_cast<int>(layoutState_.rowBands.front().bottom) :
-        static_cast<int>(layoutState_.headerRect.bottom);
+    const int firstRowTop = layoutState_.visibleRows > 0
+        ? static_cast<int>(layoutState_.rowBands.front().top)
+        : static_cast<int>(layoutState_.headerRect.bottom);
+    const int firstRowBottom = layoutState_.visibleRows > 0
+        ? static_cast<int>(layoutState_.rowBands.front().bottom)
+        : static_cast<int>(layoutState_.headerRect.bottom);
     layoutState_.firstRowContentTop =
         firstRowTop + (std::max)(0, ((firstRowBottom - firstRowTop) - layoutState_.rowContentHeight) / 2);
     layoutState_.activityAnchorRect = RenderRect{

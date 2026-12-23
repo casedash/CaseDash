@@ -492,9 +492,9 @@ bool DashboardRenderThread::PresentFrame(
         const PreparedDirtyFrame preparedFrame = PrepareDirtyFrame(activeTimeline, frame);
         if (!preparedFrame.dirtyRects.empty()) {
             const RenderRect fullSurface{0, 0, frame.width, frame.height};
-            const std::span<const RenderRect> redrawRects = retainedContents ?
-                std::span<const RenderRect>(preparedFrame.dirtyRects.data(), preparedFrame.dirtyRects.size()) :
-                std::span<const RenderRect>(&fullSurface, 1);
+            const std::span<const RenderRect> redrawRects = retainedContents
+                ? std::span<const RenderRect>(preparedFrame.dirtyRects.data(), preparedFrame.dirtyRects.size())
+                : std::span<const RenderRect>(&fullSurface, 1);
             presented = renderer.DrawWindowDirty(frame.width, frame.height, redrawRects, [&](auto dirtyRects) {
                 DrawFrameDirty(renderer, frame, dirtyRects, preparedFrame);
                 RecordAnimationFrameTiming(trace, animationStartedAt);
@@ -503,8 +503,9 @@ bool DashboardRenderThread::PresentFrame(
         }
     }
     if (activeTimeline != nullptr) {
-        const auto retention = metricTargetsUpdated ? DashboardAnimationTimeline::TrackRetention::PruneUntouched :
-            DashboardAnimationTimeline::TrackRetention::KeepUntouched;
+        const auto retention = metricTargetsUpdated
+            ? DashboardAnimationTimeline::TrackRetention::PruneUntouched
+            : DashboardAnimationTimeline::TrackRetention::KeepUntouched;
         const std::size_t trackCountBeforeEndFrame = activeTimeline->TrackCount();
         const std::size_t prunedCount = activeTimeline->EndFrame(retention);
         const std::size_t trackCountAfterEndFrame = activeTimeline->TrackCount();

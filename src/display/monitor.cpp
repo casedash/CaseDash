@@ -94,8 +94,9 @@ bool DisplayMenuOptionMatchesCommittedConfig(
     if (!RectsEqual(committedMonitor->rect, option.monitorRect)) {
         return false;
     }
-    const bool wallpaperMatches = option.writesWallpaper ?
-        committedDisplay->wallpaper == kDefaultBlankWallpaperFileName : committedDisplay->wallpaper.empty();
+    const bool wallpaperMatches = option.writesWallpaper
+        ? committedDisplay->wallpaper == kDefaultBlankWallpaperFileName
+        : committedDisplay->wallpaper.empty();
     return wallpaperMatches &&
         committedDisplay->autohide == option.autohide &&
         AreScalesEqual(ResolveDisplayScale(committedDisplay->scale, committedMonitor->dpi), option.targetScale) &&
@@ -185,8 +186,9 @@ DisplayAspectResizeTarget ComputeAspectResizeDragTarget(
     const bool movesRight = ResizeCornerMovesRight(corner);
     const bool movesDown = ResizeCornerMovesDown(corner);
     const POINT physicalExtent{
-        movesRight ? draggedCornerScreenPoint.x - anchorScreenPoint.x :
-            anchorScreenPoint.x - draggedCornerScreenPoint.x,
+        movesRight
+            ? draggedCornerScreenPoint.x - anchorScreenPoint.x
+            : anchorScreenPoint.x - draggedCornerScreenPoint.x,
         movesDown ? draggedCornerScreenPoint.y - anchorScreenPoint.y : anchorScreenPoint.y - draggedCornerScreenPoint.y
     };
     const double targetScale = ComputeAspectResizeScale(layoutLogicalSize, physicalExtent);
@@ -554,10 +556,11 @@ bool ShouldClearPreviousDisplayWallpaper(
 ) {
     const std::optional<DisplayWallpaperOwner> previousOwner =
         ResolveCommittedDisplayWallpaperOwner(previousConfig, previousMonitor);
-    const std::optional<DisplayWallpaperOwner> nextOwner =
-        option.writesWallpaper ? std::optional<DisplayWallpaperOwner>{
+    const std::optional<DisplayWallpaperOwner> nextOwner = option.writesWallpaper
+        ? std::optional<DisplayWallpaperOwner>{
             DisplayWallpaperOwner{option.configMonitorName, kDefaultBlankWallpaperFileName, option.monitorRect}
-        } : std::nullopt;
+        }
+        : std::nullopt;
     return ShouldClearCommittedDisplayWallpaper(previousOwner, nextOwner);
 }
 

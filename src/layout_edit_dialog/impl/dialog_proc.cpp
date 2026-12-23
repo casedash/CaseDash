@@ -195,9 +195,9 @@ bool HandleLayoutEditDialogProcMessage(HWND hwnd, UINT message, WPARAM wParam, L
             {
                 if (state != nullptr) {
                     const int selectedTab = TabCtrl_GetCurSel(notify->hwndFrom);
-                    state->colorEditViewMode = selectedTab == 1 ? ColorEditViewMode::Lch :
-                        selectedTab == 2 ? ColorEditViewMode::Hsv :
-                        ColorEditViewMode::Rgb;
+                    state->colorEditViewMode = selectedTab == 1 ? ColorEditViewMode::Lch
+                        : selectedTab == 2 ? ColorEditViewMode::Hsv
+                        : ColorEditViewMode::Rgb;
                     if (const auto color = ReadColorDialogValue(hwnd); color.has_value()) {
                         state->updatingControls = true;
                         SetColorDialogLch(hwnd, *color);

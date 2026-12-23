@@ -476,8 +476,9 @@ void DashboardController::SaveScreenshotAs(DashboardShellHost& shell, const Diag
         diagnosticsOptions.editLayoutWidgetName,
         shell.TraceLog(),
         diagnosticsOptions.hoverPoint.has_value(),
-        diagnosticsOptions.hoverPoint.has_value() ?
-            RenderPoint{diagnosticsOptions.hoverPoint->x, diagnosticsOptions.hoverPoint->y} : RenderPoint{},
+        diagnosticsOptions.hoverPoint.has_value()
+            ? RenderPoint{diagnosticsOptions.hoverPoint->x, diagnosticsOptions.hoverPoint->y}
+            : RenderPoint{},
         &errorText
     )) {
         const std::string pathText = path->string();

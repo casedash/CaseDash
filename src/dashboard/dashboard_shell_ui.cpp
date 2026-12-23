@@ -733,8 +733,9 @@ std::vector<std::string> DashboardShellUi::AvailableBoardMetricSensorBindings(co
     }
 
     const BoardVendorTelemetrySample sample = state.telemetryUpdate.dump.boardProvider;
-    return target->kind == BoardMetricBindingKind::Temperature ? sample.availableTemperatureNames :
-        sample.availableFanNames;
+    return target->kind == BoardMetricBindingKind::Temperature
+        ? sample.availableTemperatureNames
+        : sample.availableFanNames;
 }
 
 void DashboardShellUi::RestoreConfigSnapshot(const AppConfig& config) {
@@ -800,8 +801,9 @@ bool DashboardShellUi::ApplyMetricPreview(
     }
     definition->label = label;
     if (const auto target = ResolveMetricBoardBindingTarget(key.metricId); target.has_value() && binding.has_value()) {
-        auto& bindings = target->kind == BoardMetricBindingKind::Temperature ?
-            updatedConfig.layout.board.temperatureSensorNames : updatedConfig.layout.board.fanSensorNames;
+        auto& bindings = target->kind == BoardMetricBindingKind::Temperature
+            ? updatedConfig.layout.board.temperatureSensorNames
+            : updatedConfig.layout.board.fanSensorNames;
         if (binding->empty()) {
             bindings.erase(target->logicalName);
         } else {
@@ -921,8 +923,9 @@ bool DashboardShellUi::PromptAndApplyLayoutEditTarget(const LayoutEditController
 std::optional<double> DashboardShellUi::PromptCustomScale() {
     CustomScaleDialogState state;
     state.app = &app_;
-    state.initialScale = HasExplicitDisplayScale(app_.controller_.State().config.display.scale) ?
-        app_.controller_.State().config.display.scale : app_.ResolveCurrentDisplayScale(app_.CurrentWindowDpi());
+    state.initialScale = HasExplicitDisplayScale(app_.controller_.State().config.display.scale)
+        ? app_.controller_.State().config.display.scale
+        : app_.ResolveCurrentDisplayScale(app_.CurrentWindowDpi());
     DashboardShellUiModalScope scopedModalUi(*this);
     if (
         DialogBoxParamA(
@@ -1266,8 +1269,9 @@ void DashboardShellUi::ShowContextMenu(
         const UINT commandId = kCommandScaleBase + 1 + static_cast<UINT>(i);
         const UINT flags = MF_STRING | (
             HasExplicitDisplayScale(state.config.display.scale) &&
-                AreScalesEqual(RoundDisplayScale(state.config.display.scale), scaleEntries[i]) ? MF_CHECKED :
-                MF_UNCHECKED
+                AreScalesEqual(RoundDisplayScale(state.config.display.scale), scaleEntries[i])
+                    ? MF_CHECKED
+                    : MF_UNCHECKED
         );
         const std::string label = FormatScaleMenuLabel(state.config, scaleEntries[i]);
         AppendMenuText(scaleMenu, flags, commandId, label);

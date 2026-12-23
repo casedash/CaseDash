@@ -80,8 +80,9 @@ void ShowLayoutEditSelectionEditor(
 );
 
 const LayoutNodeFieldEditKey* SelectedNodeFieldKey(const LayoutEditDialogState* state) {
-    return state != nullptr && state->selectedLeaf != nullptr ?
-        std::get_if<LayoutNodeFieldEditKey>(&state->selectedLeaf->focusKey) : nullptr;
+    return state != nullptr && state->selectedLeaf != nullptr
+        ? std::get_if<LayoutNodeFieldEditKey>(&state->selectedLeaf->focusKey)
+        : nullptr;
 }
 
 const LayoutNodeFieldEditDescriptor* SelectedNodeFieldDescriptor(const LayoutEditDialogState* state) {
@@ -92,8 +93,9 @@ const LayoutNodeFieldEditDescriptor* SelectedNodeFieldDescriptor(const LayoutEdi
 const LayoutNodeFieldEditKey* SelectedMetricListOrderKey(const LayoutEditDialogState* state) {
     const LayoutNodeFieldEditKey* key = SelectedNodeFieldKey(state);
     const LayoutNodeFieldEditDescriptor* descriptor = SelectedNodeFieldDescriptor(state);
-    return key != nullptr && descriptor != nullptr && descriptor->editorKind == LayoutEditEditorKind::MetricListOrder ?
-        key : nullptr;
+    return key != nullptr && descriptor != nullptr && descriptor->editorKind == LayoutEditEditorKind::MetricListOrder
+        ? key
+        : nullptr;
 }
 
 bool IsFontsSectionNode(const LayoutEditDialogState* state) {
@@ -357,8 +359,9 @@ std::optional<ColorExpression> ReadDerivedColorExpressionFromDialog(HWND hwnd) {
 
 void PopulateColorExpressionControls(HWND hwnd, LayoutEditParameter parameter, const ColorConfig& color) {
     const std::optional<ColorExpression> parsed =
-        !color.expression.empty() && !IsLiteralColorExpressionText(color.expression) ?
-            ParseColorExpression(color.expression) : std::nullopt;
+        !color.expression.empty() && !IsLiteralColorExpressionText(color.expression)
+            ? ParseColorExpression(color.expression)
+            : std::nullopt;
     const bool derived = parsed.has_value();
     PopulateTextCombo(
         hwnd,
@@ -611,8 +614,9 @@ LayoutEditValidationResult ValidateDateTimeFormatSelection(LayoutEditDialogState
         return {false, FindLocalizedText(RES_STR("layout_edit.validation.choose_date_time_format"))};
     }
     const std::string format = Trim(ReadDialogControlText(hwnd, IDC_LAYOUT_EDIT_DATETIME_FORMAT_COMBO));
-    return !format.empty() ? LayoutEditValidationResult{true, ""} :
-        LayoutEditValidationResult{false, FindLocalizedText(RES_STR("layout_edit.validation.choose_date_time_format"))};
+    return !format.empty() ? LayoutEditValidationResult{true, ""} : LayoutEditValidationResult{
+        false, FindLocalizedText(RES_STR("layout_edit.validation.choose_date_time_format"))
+    };
 }
 
 bool PreviewDateTimeFormatSelection(LayoutEditDialogState* state, HWND hwnd) {
@@ -866,8 +870,9 @@ void PopulateLayoutEditSelection(LayoutEditDialogState* state, HWND hwnd) {
         const bool showBinding = state->dialog->Host().ShouldShowMetricBoardBinding(*metricKey);
         const std::string selectedBinding =
             showBinding ? FindConfiguredBoardMetricBinding(config, *metricKey) : std::string();
-        std::vector<std::string> bindingOptions = showBinding ?
-            state->dialog->Host().AvailableBoardMetricSensorBindings(*metricKey) : std::vector<std::string>{};
+        std::vector<std::string> bindingOptions = showBinding
+            ? state->dialog->Host().AvailableBoardMetricSensorBindings(*metricKey)
+            : std::vector<std::string>{};
         if (!selectedBinding.empty() && !ContainsString(bindingOptions, selectedBinding)) {
             bindingOptions.push_back(selectedBinding);
         }
@@ -936,11 +941,13 @@ LayoutEditValidationResult ValidateCurrentSelectionInput(LayoutEditDialogState* 
         char valueBuffer[128] = {};
         GetDlgItemTextA(hwnd, IDC_LAYOUT_EDIT_VALUE_EDIT, valueBuffer, ARRAYSIZE(valueBuffer));
         if (state->selectedLeaf->valueFormat == configschema::ValueFormat::Integer) {
-            return TryParseDialogInteger(valueBuffer).has_value() ? LayoutEditValidationResult{true, ""} :
-                LayoutEditValidationResult{false, FindLocalizedText(RES_STR("layout_edit.validation.whole_number"))};
+            return TryParseDialogInteger(valueBuffer).has_value()
+                ? LayoutEditValidationResult{true, ""}
+                : LayoutEditValidationResult{false, FindLocalizedText(RES_STR("layout_edit.validation.whole_number"))};
         }
-        return TryParseDialogDouble(valueBuffer).has_value() ? LayoutEditValidationResult{true, ""} :
-            LayoutEditValidationResult{false, FindLocalizedText(RES_STR("layout_edit.validation.number"))};
+        return TryParseDialogDouble(valueBuffer).has_value()
+            ? LayoutEditValidationResult{true, ""}
+            : LayoutEditValidationResult{false, FindLocalizedText(RES_STR("layout_edit.validation.number"))};
     }
 
     if (std::holds_alternative<LayoutCardTitleEditKey>(state->selectedLeaf->focusKey)) {
@@ -1156,8 +1163,9 @@ bool PreviewSelectedColor(LayoutEditDialogState* state, HWND hwnd) {
             state->dialog->Host().ApplyColorExpressionPreview(*parameter, FormatColorExpression(*expression));
     } else {
         applied = color.has_value() && (
-            parameter != nullptr ? state->dialog->Host().ApplyColorPreview(*parameter, *color) :
-                state->dialog->Host().ApplyThemeColorPreview(*themeColorKey, *color)
+            parameter != nullptr
+                ? state->dialog->Host().ApplyColorPreview(*parameter, *color)
+                : state->dialog->Host().ApplyThemeColorPreview(*themeColorKey, *color)
         );
     }
     const AppConfig& config = state->dialog->Host().CurrentConfig();
@@ -1268,8 +1276,9 @@ bool SetSelectedDialogColor(LayoutEditDialogState* state, HWND hwnd, unsigned in
         return false;
     }
 
-    const bool applied = parameter != nullptr ? state->dialog->Host().ApplyColorPreview(*parameter, color) :
-        state->dialog->Host().ApplyThemeColorPreview(*themeColorKey, color);
+    const bool applied = parameter != nullptr
+        ? state->dialog->Host().ApplyColorPreview(*parameter, color)
+        : state->dialog->Host().ApplyThemeColorPreview(*themeColorKey, color);
     if (!applied) {
         return false;
     }
@@ -1334,9 +1343,9 @@ bool PreviewSelectedMetric(LayoutEditDialogState* state, HWND hwnd) {
     GetDlgItemTextA(hwnd, IDC_LAYOUT_EDIT_METRIC_LABEL_EDIT, labelBuffer, ARRAYSIZE(labelBuffer));
     const std::string unit = definition->style == MetricDisplayStyle::LabelOnly ? std::string() : unitBuffer;
     const std::string label = labelBuffer;
-    const std::optional<std::string> binding = CurrentLayoutEditShowsMetricBinding(state) ?
-        std::optional<std::string>(Trim(ReadDialogControlText(hwnd, IDC_LAYOUT_EDIT_METRIC_BINDING_EDIT))) :
-        std::nullopt;
+    const std::optional<std::string> binding = CurrentLayoutEditShowsMetricBinding(state)
+        ? std::optional<std::string>(Trim(ReadDialogControlText(hwnd, IDC_LAYOUT_EDIT_METRIC_BINDING_EDIT)))
+        : std::nullopt;
     const bool applied = state->dialog->Host().ApplyMetricPreview(*key, scale, unit, label, binding);
     return applied;
 }
@@ -1461,9 +1470,9 @@ bool RevertSelectedLayoutEditField(LayoutEditDialogState* state, HWND hwnd) {
             if (color == nullptr) {
                 return false;
             }
-            const bool applied = !color->expression.empty() && !IsLiteralColorExpressionText(color->expression) ?
-                state->dialog->Host().ApplyColorExpressionPreview(*parameter, color->expression) :
-                state->dialog->Host().ApplyColorPreview(*parameter, color->ToRgba());
+            const bool applied = !color->expression.empty() && !IsLiteralColorExpressionText(color->expression)
+                ? state->dialog->Host().ApplyColorExpressionPreview(*parameter, color->expression)
+                : state->dialog->Host().ApplyColorPreview(*parameter, color->ToRgba());
             if (applied) {
                 PopulateLayoutEditSelection(state, hwnd);
                 RefreshLayoutEditValidationState(state, hwnd);
@@ -1511,12 +1520,13 @@ bool RevertSelectedLayoutEditField(LayoutEditDialogState* state, HWND hwnd) {
             if (!target.has_value()) {
                 return false;
             }
-            const auto& bindings = target->kind == BoardMetricBindingKind::Temperature ?
-                state->originalConfig.layout.board.temperatureSensorNames :
-                state->originalConfig.layout.board.fanSensorNames;
+            const auto& bindings = target->kind == BoardMetricBindingKind::Temperature
+                ? state->originalConfig.layout.board.temperatureSensorNames
+                : state->originalConfig.layout.board.fanSensorNames;
             const auto it = bindings.find(target->logicalName);
-            binding = it != bindings.end() ? std::optional<std::string>(it->second) :
-                std::optional<std::string>(std::string());
+            binding = it != bindings.end()
+                ? std::optional<std::string>(it->second)
+                : std::optional<std::string>(std::string());
         }
         const bool applied = state->dialog->Host().ApplyMetricPreview(
             *metricKey,

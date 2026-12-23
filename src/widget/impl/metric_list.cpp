@@ -145,8 +145,9 @@ void DrawMetricListRow(
                     rowIndex * 2 + 1,
                     renderer.Config().layout.fonts.value.size
                 ),
-                row.state == MetricValueState::PermissionRequired ? WidgetHost::LayoutEditParameter::ColorWarning :
-                    WidgetHost::LayoutEditParameter::ColorForeground
+                row.state == MetricValueState::PermissionRequired
+                    ? WidgetHost::LayoutEditParameter::ColorWarning
+                    : WidgetHost::LayoutEditParameter::ColorForeground
             );
             if (rowIndex < static_cast<int>(metricRefs.size()) && !IsRuntimePlaceholderMetricId(metricRefs[rowIndex])) {
                 renderer.EditArtifacts().RegisterDynamicTextAnchor(
@@ -225,11 +226,13 @@ void MetricListWidget::ResolveLayoutState(const WidgetHost& renderer, const Rend
     layoutState_.reorderAnchorHeight = (std::max)(10, renderer.Renderer().ScaleLogical(12));
     const int valueHeight = renderer.Renderer().TextMetrics().value;
     const int rowContentHeight = valueHeight + layoutState_.metricBarHeight;
-    layoutState_.visibleRows = layoutState_.rowHeight > 0 ? std::clamp(
-        ((std::max)(0, rect.bottom - rect.top) + layoutState_.rowHeight - 1) / layoutState_.rowHeight,
-        0,
-        static_cast<int>(metricRefs_.size())
-    ) : 0;
+    layoutState_.visibleRows = layoutState_.rowHeight > 0
+        ? std::clamp(
+            ((std::max)(0, rect.bottom - rect.top) + layoutState_.rowHeight - 1) / layoutState_.rowHeight,
+            0,
+            static_cast<int>(metricRefs_.size())
+        )
+        : 0;
     layoutState_.rowRects.clear();
     layoutState_.labelRects.clear();
     layoutState_.valueRects.clear();

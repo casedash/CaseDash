@@ -38,8 +38,9 @@ void SaveBoardSectionDifferences(
 
     for (const std::string& logicalName : board.requestedTemperatureNames) {
         const auto currentIt = board.temperatureSensorNames.find(logicalName);
-        const std::string currentValue = currentIt != board.temperatureSensorNames.end() && !currentIt->second.empty() ?
-            currentIt->second : logicalName;
+        const std::string currentValue = currentIt != board.temperatureSensorNames.end() && !currentIt->second.empty()
+            ? currentIt->second
+            : logicalName;
 
         std::string compareValue = logicalName;
         if (compareBoard != nullptr) {
@@ -145,8 +146,9 @@ struct DynamicSectionSaveContext {
 template <typename UpdateKeyFn>
 void SaveDynamicSectionItem(void* context, std::string_view suffix, const void* item) {
     auto& saveContext = *reinterpret_cast<DynamicSectionSaveContext<UpdateKeyFn>*>(context);
-    const void* compareItem = saveContext.compareConfig != nullptr ?
-        saveContext.section->dynamic.find(*saveContext.compareConfig, suffix) : nullptr;
+    const void* compareItem = saveContext.compareConfig != nullptr
+        ? saveContext.section->dynamic.find(*saveContext.compareConfig, suffix)
+        : nullptr;
     SaveSectionDifferences(
         *saveContext.section,
         item,

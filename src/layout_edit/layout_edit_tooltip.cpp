@@ -143,10 +143,11 @@ std::optional<std::string> BuildContainerChildOrderTooltipLine(
         return std::nullopt;
     }
 
-    const std::string sectionName = key.editCardId.empty() &&
-        !config.display.layout.empty() ? FormatText("layout.%s", config.display.layout.c_str()) :
-        key.editCardId.empty() ? "layout" :
-        FormatText("card.%s", key.editCardId.c_str());
+    const std::string sectionName = key.editCardId.empty() && !config.display.layout.empty()
+        ? FormatText("layout.%s", config.display.layout.c_str())
+        : key.editCardId.empty()
+            ? "layout"
+            : FormatText("card.%s", key.editCardId.c_str());
     const std::string memberName = key.editCardId.empty() ? "cards" : "layout";
     std::string text = FormatText("[%s] %s = %s(", sectionName.c_str(), memberName.c_str(), node->name.c_str());
     for (size_t i = 0; i < node->children.size(); ++i) {

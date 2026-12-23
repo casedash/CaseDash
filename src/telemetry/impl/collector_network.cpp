@@ -100,8 +100,9 @@ int PreferredAdapterMatchRank(
     if (EqualsInsensitive(alias, preferredAdapterName) || EqualsInsensitive(description, preferredAdapterName)) {
         return 2;
     }
-    return ContainsInsensitive(alias, preferredAdapterName) || ContainsInsensitive(description, preferredAdapterName) ?
-        1 : 0;
+    return ContainsInsensitive(alias, preferredAdapterName) || ContainsInsensitive(description, preferredAdapterName)
+        ? 1
+        : 0;
 }
 
 bool IsAutomaticNetworkCandidatePreferred(
@@ -342,8 +343,9 @@ void ResolveNetworkSelection(RealTelemetryCollectorState& state) {
                 .WriteFmt(TracePrefix::Telemetry, RES_STR("network_ip_missing interface=%u"), selected->interfaceIndex);
         }
     } else {
-        state.snapshot_.network.adapterName = state.settings_.selection.preferredAdapterName.empty() ? "Auto" :
-            state.settings_.selection.preferredAdapterName;
+        state.snapshot_.network.adapterName = state.settings_.selection.preferredAdapterName.empty()
+            ? "Auto"
+            : state.settings_.selection.preferredAdapterName;
         state.snapshot_.network.ipAddress = "N/A";
         state.trace_.Write(TracePrefix::Telemetry, RES_STR("network_selected interface=none"));
     }
@@ -389,16 +391,19 @@ void UpdateNetworkMetrics(RealTelemetryCollectorState& state, bool initializeOnl
         return;
     }
 
-    state.snapshot_.network.adapterName = state.resolvedSelections_.adapterName.empty() ?
-        state.snapshot_.network.adapterName : state.resolvedSelections_.adapterName;
+    state.snapshot_.network.adapterName = state.resolvedSelections_.adapterName.empty()
+        ? state.snapshot_.network.adapterName
+        : state.resolvedSelections_.adapterName;
     state.snapshot_.network.ipAddress = state.network_.resolvedIpAddress;
     if (!initializeOnly && state.network_.previousTick.time_since_epoch().count() != 0) {
         const double seconds = std::chrono::duration<double>(now - state.network_.previousTick).count();
         if (IsFiniteDouble(seconds) && seconds > 0.0) {
-            const uint64_t inDelta = selected.InOctets >= state.network_.previousInOctets ?
-                (selected.InOctets - state.network_.previousInOctets) : 0;
-            const uint64_t outDelta = selected.OutOctets >= state.network_.previousOutOctets ?
-                (selected.OutOctets - state.network_.previousOutOctets) : 0;
+            const uint64_t inDelta = selected.InOctets >= state.network_.previousInOctets
+                ? (selected.InOctets - state.network_.previousInOctets)
+                : 0;
+            const uint64_t outDelta = selected.OutOctets >= state.network_.previousOutOctets
+                ? (selected.OutOctets - state.network_.previousOutOctets)
+                : 0;
             state.snapshot_.network.downloadMbps =
                 FiniteNonNegativeOr((static_cast<double>(inDelta) / seconds) / (1024.0 * 1024.0));
             state.snapshot_.network.uploadMbps =

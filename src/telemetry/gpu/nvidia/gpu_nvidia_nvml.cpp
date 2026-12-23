@@ -489,8 +489,9 @@ public:
             } else {
                 const FpsTelemetrySample fpsSample =
                     fpsProvider_ != nullptr ? fpsProvider_->Sample() : FpsTelemetrySample{};
-                fpsDiagnostics_ = fpsSample.diagnostics.empty() ?
-                    ResourceStringText(RES_STR("Presented FPS ETW provider unavailable.")) : fpsSample.diagnostics;
+                fpsDiagnostics_ = fpsSample.diagnostics.empty()
+                    ? ResourceStringText(RES_STR("Presented FPS ETW provider unavailable."))
+                    : fpsSample.diagnostics;
             }
         } else {
             fpsDiagnostics_ = ResourceStringText(RES_STR("Presented FPS collection not requested by layout."));
@@ -642,16 +643,17 @@ private:
             NvmlDevice candidate = nullptr;
             const NvmlReturn handleResult = nvml_.DeviceHandleByIndex(index, candidate);
             std::array<char, 128> name{};
-            const NvmlReturn nameResult = candidate != nullptr ?
-                nvml_.DeviceName(candidate, name.data(), static_cast<unsigned int>(name.size())) : handleResult;
+            const NvmlReturn nameResult = candidate != nullptr
+                ? nvml_.DeviceName(candidate, name.data(), static_cast<unsigned int>(name.size()))
+                : handleResult;
             NvmlPciInfo pci{};
             const std::optional<NvmlReturn> pciResult =
                 candidate != nullptr ? nvml_.PciInfo(candidate, pci) : std::nullopt;
             const bool pciOk = pciResult.has_value() && *pciResult == kNvmlSuccess;
             const std::string candidateName = nameResult == kNvmlSuccess ? KnownNvmlName(name) : std::string();
-            const int rank = candidate != nullptr && adapter_.has_value() ?
-                NvidiaDeviceMatchRank(*adapter_, pciOk ? &pci : nullptr, candidateName) :
-                (candidate != nullptr ? 1 : 0);
+            const int rank = candidate != nullptr && adapter_.has_value()
+                ? NvidiaDeviceMatchRank(*adapter_, pciOk ? &pci : nullptr, candidateName)
+                : (candidate != nullptr ? 1 : 0);
             const std::string pciResultText =
                 pciResult.has_value() ? nvml_.ResultText(*pciResult) : std::string("unavailable");
             trace_.WriteFmt(
@@ -682,8 +684,9 @@ private:
         }
 
         device_ = bestDevice;
-        gpuName_ = bestMatch == "pci" && adapter_.has_value() && !adapter_->adapterName.empty() ?
-            adapter_->adapterName : bestName;
+        gpuName_ = bestMatch == "pci" && adapter_.has_value() && !adapter_->adapterName.empty()
+            ? adapter_->adapterName
+            : bestName;
         trace_.WriteFmt(
             TracePrefix::NvidiaNvml,
             RES_STR("device_selected match=\"%s\" rank=%d display_name=\"%s\" selected_adapter=\"%s\""),

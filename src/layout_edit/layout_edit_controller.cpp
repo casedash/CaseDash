@@ -61,8 +61,9 @@ std::string DescribeWidgetGuide(const LayoutEditWidgetGuide& guide) {
 }
 
 std::string DescribeGapEditAnchor(const LayoutEditGapAnchor& anchor) {
-    const std::string scope = anchor.key.widget.kind == LayoutEditWidgetIdentity::Kind::DashboardChrome ? " dashboard" :
-        FormatText(" card=%s", anchor.key.widget.renderCardId.c_str());
+    const std::string scope = anchor.key.widget.kind == LayoutEditWidgetIdentity::Kind::DashboardChrome
+        ? " dashboard"
+        : FormatText(" card=%s", anchor.key.widget.renderCardId.c_str());
     return FormatText(
         "axis=%s parameter=%s path=%s%s",
         AxisName(anchor.axis),
@@ -76,11 +77,11 @@ std::string DescribeEditableAnchor(const LayoutEditAnchorKey& key) {
     const std::optional<LayoutEditParameter> parameter = LayoutEditAnchorParameter(key);
     const std::optional<LayoutMetricEditKey> metricKey = LayoutEditAnchorMetricKey(key);
     const std::string subject =
-        parameter.has_value() ? FormatText("parameter=%s", DescribeWidgetParameter(*parameter).c_str()) :
-            metricKey.has_value() ? FormatText("metric=%s", metricKey->metricId.c_str()) :
-            LayoutEditAnchorNodeFieldKey(key).has_value() ? "node_field" :
-            LayoutEditAnchorContainerChildOrderKey(key).has_value() ? "container_child_reorder" :
-            "subject=unknown";
+        parameter.has_value() ? FormatText("parameter=%s", DescribeWidgetParameter(*parameter).c_str())
+            : metricKey.has_value() ? FormatText("metric=%s", metricKey->metricId.c_str())
+            : LayoutEditAnchorNodeFieldKey(key).has_value() ? "node_field"
+            : LayoutEditAnchorContainerChildOrderKey(key).has_value() ? "container_child_reorder"
+            : "subject=unknown";
     std::string detail = FormatText("%s anchor_id=%d", subject.c_str(), key.anchorId);
     if (key.widget.kind == LayoutEditWidgetIdentity::Kind::CardChrome) {
         AppendFormat(detail, " card=%s", key.widget.editCardId.c_str());
@@ -698,10 +699,10 @@ bool LayoutEditController::HandleSetCursor(HWND hwnd) {
     if (activeAnchorEditDrag_.has_value()) {
         SetCursor(LoadCursorA(
             nullptr,
-            activeAnchorEditDrag_->dragMode == AnchorDragMode::RadialDistance ? IDC_SIZEALL :
-                activeAnchorEditDrag_->dragAxis == AnchorDragAxis::Both ? IDC_SIZEALL :
-                activeAnchorEditDrag_->dragAxis == AnchorDragAxis::Vertical ? IDC_SIZEWE :
-                IDC_SIZENS
+            activeAnchorEditDrag_->dragMode == AnchorDragMode::RadialDistance ? IDC_SIZEALL
+                : activeAnchorEditDrag_->dragAxis == AnchorDragAxis::Both ? IDC_SIZEALL
+                : activeAnchorEditDrag_->dragAxis == AnchorDragAxis::Vertical ? IDC_SIZEWE
+                : IDC_SIZENS
         ));
         return true;
     }
@@ -1009,10 +1010,10 @@ void LayoutEditController::SetCursorForPoint(RenderPoint clientPoint) {
         const auto dragMode = region != nullptr ? region->dragMode : AnchorDragMode::AxisDelta;
         SetCursor(LoadCursorA(
             nullptr,
-            dragMode == AnchorDragMode::RadialDistance ? IDC_SIZEALL :
-                dragAxis == AnchorDragAxis::Both ? IDC_SIZEALL :
-                dragAxis == AnchorDragAxis::Vertical ? IDC_SIZEWE :
-                IDC_SIZENS
+            dragMode == AnchorDragMode::RadialDistance ? IDC_SIZEALL
+                : dragAxis == AnchorDragAxis::Both ? IDC_SIZEALL
+                : dragAxis == AnchorDragAxis::Vertical ? IDC_SIZEWE
+                : IDC_SIZENS
         ));
         return;
     }
@@ -1021,9 +1022,9 @@ void LayoutEditController::SetCursorForPoint(RenderPoint clientPoint) {
         const LayoutEditWidgetGuide& widgetGuide = *resolution.hoveredWidgetEditGuide;
         SetCursor(LoadCursorA(
             nullptr,
-            widgetGuide.angularDrag ? IDC_CROSS :
-                widgetGuide.axis == LayoutGuideAxis::Vertical ? IDC_SIZEWE :
-                IDC_SIZENS
+            widgetGuide.angularDrag ? IDC_CROSS
+                : widgetGuide.axis == LayoutGuideAxis::Vertical ? IDC_SIZEWE
+                : IDC_SIZENS
         ));
         return;
     }

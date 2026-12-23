@@ -580,8 +580,9 @@ const std::string& DashboardApp::LastError() const { return lastError_; }
 
 void DashboardApp::ApplyConfigPlacement() {
     const AppConfig& config = controller_.State().config;
-    UINT targetDpi = hwnd_ != nullptr ? CurrentWindowDpi() :
-        GetMonitorDpi(MonitorFromPoint(POINT{100, 100}, MONITOR_DEFAULTTOPRIMARY));
+    UINT targetDpi = hwnd_ != nullptr
+        ? CurrentWindowDpi()
+        : GetMonitorDpi(MonitorFromPoint(POINT{100, 100}, MONITOR_DEFAULTTOPRIMARY));
     double targetScale = ResolveCurrentDisplayScale(targetDpi);
     int left = 100 + ScaleLogicalToPhysical(config.display.position.x, targetScale);
     int top = 100 + ScaleLogicalToPhysical(config.display.position.y, targetScale);
@@ -610,10 +611,12 @@ void DashboardApp::ApplyConfigPlacement() {
         top = configuredPlacementTarget->targetClientRect.top;
     }
 
-    const SIZE targetSize = configuredPlacementTarget.has_value() ? configuredPlacementTarget->targetSize :
-        ComputeWindowSizeForScale(config, targetScale);
-    const RECT targetClientRect = configuredPlacementTarget.has_value() ? configuredPlacementTarget->targetClientRect :
-        RECT{left, top, left + targetSize.cx, top + targetSize.cy};
+    const SIZE targetSize = configuredPlacementTarget.has_value()
+        ? configuredPlacementTarget->targetSize
+        : ComputeWindowSizeForScale(config, targetScale);
+    const RECT targetClientRect = configuredPlacementTarget.has_value()
+        ? configuredPlacementTarget->targetClientRect
+        : RECT{left, top, left + targetSize.cx, top + targetSize.cy};
     if (nativeTitlebarVisible_) {
         if (!IsRectUsable(targetMonitorRect)) {
             targetMonitorRect = GetMonitorPlacementForRect(targetClientRect, config.display.scale).monitorRect;
@@ -2682,15 +2685,17 @@ void DashboardApp::SyncDashboardMoveOverlayState() {
     }
 
     overlayState.visible = true;
-    overlayState.mode = placementInteractionMode_ == PlacementInteractionMode::Resize ?
-        DashboardPlacementOverlayMode::Resize : DashboardPlacementOverlayMode::Move;
+    overlayState.mode = placementInteractionMode_ == PlacementInteractionMode::Resize
+        ? DashboardPlacementOverlayMode::Resize
+        : DashboardPlacementOverlayMode::Move;
     overlayState.placeOnRelease = stopMoveModeWhenLeftButtonReleased_;
     overlayState.monitorName = movePlacementInfo_.monitorName;
     overlayState.relativePosition = RenderPoint{
         static_cast<int>(movePlacementInfo_.relativePosition.x), static_cast<int>(movePlacementInfo_.relativePosition.y)
     };
-    overlayState.displayScale = placementInteractionMode_ == PlacementInteractionMode::Resize ? CurrentRenderScale() :
-        ResolveDisplayScale(controller_.State().config.display.scale, movePlacementInfo_.dpi);
+    overlayState.displayScale = placementInteractionMode_ == PlacementInteractionMode::Resize
+        ? CurrentRenderScale()
+        : ResolveDisplayScale(controller_.State().config.display.scale, movePlacementInfo_.dpi);
     overlayState.monitorDefaultScale = ScaleFromDpi(movePlacementInfo_.dpi);
 }
 
@@ -3017,8 +3022,9 @@ LRESULT CALLBACK DashboardApp::TitlebarProbeWndProcSetup(HWND hwnd, UINT message
 
 LRESULT CALLBACK DashboardApp::TitlebarProbeWndProcThunk(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) {
     auto* app = reinterpret_cast<DashboardApp*>(GetWindowLongPtrA(hwnd, GWLP_USERDATA));
-    return app != nullptr ? app->HandleTitlebarProbeMessage(hwnd, message, wParam, lParam) :
-        DefWindowProcA(hwnd, message, wParam, lParam);
+    return app != nullptr
+        ? app->HandleTitlebarProbeMessage(hwnd, message, wParam, lParam)
+        : DefWindowProcA(hwnd, message, wParam, lParam);
 }
 
 LRESULT DashboardApp::HandleTitlebarProbeMessage(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) {

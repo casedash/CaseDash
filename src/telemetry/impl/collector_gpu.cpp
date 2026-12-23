@@ -252,8 +252,9 @@ void ResetGpuProviderState(RealTelemetryCollectorState& state) {
 
 void ApplySelectedGpuAdapterInfo(RealTelemetryCollectorState& state) {
     if (!state.gpu_.selectedAdapter.has_value()) {
-        state.snapshot_.gpu.name = state.settings_.selection.preferredGpuAdapterName.empty() ? "GPU" :
-            state.settings_.selection.preferredGpuAdapterName;
+        state.snapshot_.gpu.name = state.settings_.selection.preferredGpuAdapterName.empty()
+            ? "GPU"
+            : state.settings_.selection.preferredGpuAdapterName;
         state.snapshot_.gpu.vram.totalGb = 0.0;
         state.trace_.Write(TracePrefix::Telemetry, RES_STR("gpu_adapter_selected none"));
         return;
@@ -312,8 +313,9 @@ void InitializeGpuVendorProvider(RealTelemetryCollectorState& state) {
     } else {
         const GpuVendorTelemetrySample sample = state.gpu_.provider->Sample();
         state.gpu_.providerName = sample.providerName.empty() ? "GPU vendor" : sample.providerName;
-        state.gpu_.providerDiagnostics = sample.diagnostics.empty() ?
-            ResourceStringText(RES_STR("Provider initialization failed.")) : sample.diagnostics;
+        state.gpu_.providerDiagnostics = sample.diagnostics.empty()
+            ? ResourceStringText(RES_STR("Provider initialization failed."))
+            : sample.diagnostics;
         state.trace_.WriteFmt(
             TracePrefix::Telemetry,
             RES_STR("gpu_provider_initialize_failed provider=%s diagnostics=\"%s\""),

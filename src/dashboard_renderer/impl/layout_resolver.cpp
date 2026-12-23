@@ -236,8 +236,9 @@ void DashboardLayoutResolver::RegisterEditableAnchorRegion(
     region.targetRect = registration.targetRect;
     region.anchorRect = registration.anchorRect;
     region.shape = registration.shape;
-    const int anchorHitInset = registration.shape == AnchorShape::Wedge ? std::max(1, renderer_.ScaleLogical(2)) :
-        std::max(4, renderer_.ScaleLogical(5));
+    const int anchorHitInset = registration.shape == AnchorShape::Wedge
+        ? std::max(1, renderer_.ScaleLogical(2))
+        : std::max(4, renderer_.ScaleLogical(5));
     region.anchorHitPadding = anchorHitInset;
     region.anchorHitRect = RenderRect{
         region.anchorRect.left - anchorHitInset,
@@ -520,16 +521,18 @@ bool DashboardLayoutResolver::AnchorMatchesActiveContainerChildDrag(
 
 void DashboardLayoutResolver::TagOverlayAffordanceLayers(const DashboardOverlayState& overlayState) {
     const auto layerForOwners = [&](const std::vector<LayoutEditOverlayOwner>& owners) {
-        return OverlayOwnerMatchesActiveDrag(owners, overlayState) ? LayoutEditOverlayAffordanceLayer::Foreground :
-            LayoutEditOverlayAffordanceLayer::Background;
+        return OverlayOwnerMatchesActiveDrag(owners, overlayState)
+            ? LayoutEditOverlayAffordanceLayer::Foreground
+            : LayoutEditOverlayAffordanceLayer::Background;
     };
     const auto tagAnchorRegions = [&](std::vector<LayoutEditAnchorRegion>& regions) {
         for (LayoutEditAnchorRegion& region : regions) {
             const bool foreground = AnchorMatchesActiveMetricListDrag(region, overlayState) ||
                 AnchorMatchesActiveContainerChildDrag(region, overlayState) ||
                 OverlayOwnerMatchesActiveDrag(region.overlayOwners, overlayState);
-            region.overlayLayer = foreground ? LayoutEditOverlayAffordanceLayer::Foreground :
-                LayoutEditOverlayAffordanceLayer::Background;
+            region.overlayLayer = foreground
+                ? LayoutEditOverlayAffordanceLayer::Foreground
+                : LayoutEditOverlayAffordanceLayer::Background;
         }
     };
     tagAnchorRegions(staticEditableAnchorRegions_);
@@ -623,9 +626,9 @@ void DashboardLayoutResolver::BuildStaticEditableAnchors(DashboardRenderer& rend
         const int hitInset = (std::max)(3, renderer.ScaleLogical(4));
         const int handleInset = (std::max)(2, renderer.ScaleLogical(3));
         const int collisionStep = (std::max)(4, renderer.ScaleLogical(4));
-        const LayoutEditWidgetIdentity widgetIdentity = target.editCardId.empty() ?
-            LayoutEditWidgetIdentity{"", "", target.nodePath, LayoutEditWidgetIdentity::Kind::DashboardChrome} :
-            LayoutEditWidgetIdentity{
+        const LayoutEditWidgetIdentity widgetIdentity = target.editCardId.empty()
+            ? LayoutEditWidgetIdentity{"", "", target.nodePath, LayoutEditWidgetIdentity::Kind::DashboardChrome}
+            : LayoutEditWidgetIdentity{
                 target.renderCardId, target.editCardId, target.nodePath, LayoutEditWidgetIdentity::Kind::Widget
             };
         std::vector<RenderRect> occupiedAnchorHitRects;
@@ -700,16 +703,20 @@ void DashboardLayoutResolver::AddLayoutEditGuide(
     const bool horizontal = node.name == "columns";
     containerChildReorderTargets_
         .push_back(ContainerChildReorderTarget{renderCardId, editCardId, nodePath, horizontal, childRects});
-    const LayoutEditWidgetIdentity gapWidgetIdentity = renderCardId.empty() ?
-        LayoutEditWidgetIdentity{"", "", {}, LayoutEditWidgetIdentity::Kind::DashboardChrome} :
-        LayoutEditWidgetIdentity{renderCardId, renderCardId, {}, LayoutEditWidgetIdentity::Kind::CardChrome};
-    const DashboardRenderer::LayoutEditParameter gapParameter = renderCardId.empty() ? (
-        horizontal ? DashboardRenderer::LayoutEditParameter::DashboardColumnGap :
-            DashboardRenderer::LayoutEditParameter::DashboardRowGap
-    ) : (
-        horizontal ? DashboardRenderer::LayoutEditParameter::CardColumnGap :
-            DashboardRenderer::LayoutEditParameter::CardRowGap
-    );
+    const LayoutEditWidgetIdentity gapWidgetIdentity = renderCardId.empty()
+        ? LayoutEditWidgetIdentity{"", "", {}, LayoutEditWidgetIdentity::Kind::DashboardChrome}
+        : LayoutEditWidgetIdentity{renderCardId, renderCardId, {}, LayoutEditWidgetIdentity::Kind::CardChrome};
+    const DashboardRenderer::LayoutEditParameter gapParameter = renderCardId.empty()
+        ? (
+            horizontal
+                ? DashboardRenderer::LayoutEditParameter::DashboardColumnGap
+                : DashboardRenderer::LayoutEditParameter::DashboardRowGap
+        )
+        : (
+            horizontal
+                ? DashboardRenderer::LayoutEditParameter::CardColumnGap
+                : DashboardRenderer::LayoutEditParameter::CardRowGap
+        );
     const bool gapAnchorAlreadyRegistered =
         std::any_of(gapEditAnchors_.begin(), gapEditAnchors_.end(), [&](const auto& anchor) {
             return anchor.key.parameter == gapParameter &&
@@ -732,15 +739,17 @@ void DashboardLayoutResolver::AddLayoutEditGuide(
             anchor.drawEnd = RenderPoint{firstGapTrail.left, rect.top};
             anchor.dragAxis = AnchorDragAxis::Horizontal;
             anchor.handleRect = MakeSquareAnchorRect(anchor.drawEnd.x, anchor.drawEnd.y, handleSize);
-            anchor.value = renderCardId.empty() ? renderer.Config().layout.dashboard.columnGap :
-                renderer.Config().layout.cardStyle.columnGap;
+            anchor.value = renderCardId.empty()
+                ? renderer.Config().layout.dashboard.columnGap
+                : renderer.Config().layout.cardStyle.columnGap;
         } else {
             anchor.drawStart = RenderPoint{rect.left, firstGapLead.bottom};
             anchor.drawEnd = RenderPoint{rect.left, firstGapTrail.top};
             anchor.dragAxis = AnchorDragAxis::Vertical;
             anchor.handleRect = MakeSquareAnchorRect(anchor.drawEnd.x, anchor.drawEnd.y, handleSize);
-            anchor.value = renderCardId.empty() ? renderer.Config().layout.dashboard.rowGap :
-                renderer.Config().layout.cardStyle.rowGap;
+            anchor.value = renderCardId.empty()
+                ? renderer.Config().layout.dashboard.rowGap
+                : renderer.Config().layout.cardStyle.rowGap;
         }
         anchor.hitRect = anchor.handleRect.Inflate(hitInset, hitInset);
         anchor.overlayOwners = overlayOwners;
@@ -955,8 +964,9 @@ void DashboardLayoutResolver::ResolveNodeWidgetsInternal(
         widget.overlayOwners = overlayOwners;
         widget.overlayLayer = currentOverlayAffordanceLayer_;
         if (writeTrace) {
-            const std::string widgetTypeName = widget.widgetClass != WidgetClass::Unknown ?
-                std::string(EnumToString(widget.widgetClass)) : std::string();
+            const std::string widgetTypeName = widget.widgetClass != WidgetClass::Unknown
+                ? std::string(EnumToString(widget.widgetClass))
+                : std::string();
             if (widgetTypeName.empty()) {
                 renderer.WriteTraceFmt(
                     RES_STR("layout_widget_resolved kind=\"%s\" rect=(%d,%d,%d,%d)"),
@@ -983,8 +993,9 @@ void DashboardLayoutResolver::ResolveNodeWidgetsInternal(
     }
 
     const bool horizontal = node.name == "columns";
-    const int gap = horizontal ? renderer.ScaleLogical(renderer.config_.layout.cardStyle.columnGap) :
-        renderer.ScaleLogical(renderer.config_.layout.cardStyle.rowGap);
+    const int gap = horizontal
+        ? renderer.ScaleLogical(renderer.config_.layout.cardStyle.columnGap)
+        : renderer.ScaleLogical(renderer.config_.layout.cardStyle.rowGap);
 
     const int totalAvailable = (horizontal ? (rect.right - rect.left) : (rect.bottom - rect.top)) -
         gap * static_cast<int>((std::max)(static_cast<size_t>(0), node.children.size() - 1));
@@ -1261,8 +1272,9 @@ bool DashboardLayoutResolver::ResolveLayout(DashboardRenderer& renderer, bool in
         }
 
         const bool horizontal = node.name == "columns";
-        const int gap = horizontal ? renderer.ScaleLogical(renderer.config_.layout.dashboard.columnGap) :
-            renderer.ScaleLogical(renderer.config_.layout.dashboard.rowGap);
+        const int gap = horizontal
+            ? renderer.ScaleLogical(renderer.config_.layout.dashboard.columnGap)
+            : renderer.ScaleLogical(renderer.config_.layout.dashboard.rowGap);
         int totalWeight = 0;
         for (const auto& child : node.children) {
             totalWeight += (std::max)(1, child.weight);
@@ -1282,8 +1294,9 @@ bool DashboardLayoutResolver::ResolveLayout(DashboardRenderer& renderer, bool in
         for (size_t i = 0; i < node.children.size(); ++i) {
             const auto& child = node.children[i];
             const int childWeight = (std::max)(1, child.weight);
-            const int size = (i + 1 == node.children.size()) ? ((horizontal ? rect.right : rect.bottom) - cursor) :
-                (std::max)(0, remainingAvailable * childWeight / (std::max)(1, remainingWeight));
+            const int size = (i + 1 == node.children.size())
+                ? ((horizontal ? rect.right : rect.bottom) - cursor)
+                : (std::max)(0, remainingAvailable * childWeight / (std::max)(1, remainingWeight));
 
             RenderRect childRect = rect;
             if (horizontal) {

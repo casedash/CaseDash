@@ -356,10 +356,13 @@ LayoutGuideSheetPlacementResult PlaceLayoutGuideSheetCallouts(
             }
         }
         StableSortPlannedIndexesByTargetX(cardPlanned, plannedCallouts, callouts);
-        const size_t leftCount = cardPlanned.size() == 1 ? (
-            plannedCallouts[cardPlanned.front()].target.Center().x < cardPlacements[cardIndex].sourceRect.Center().x ?
-                1 : 0
-        ) : cardPlanned.size() / 2;
+        const size_t leftCount = cardPlanned.size() == 1
+            ? (
+                plannedCallouts[cardPlanned.front()].target.Center().x < cardPlacements[cardIndex].sourceRect.Center().x
+                    ? 1
+                    : 0
+            )
+            : cardPlanned.size() / 2;
         plannedByCard[cardIndex].left.assign(cardPlanned.begin(), cardPlanned.begin() + leftCount);
         plannedByCard[cardIndex].right.assign(cardPlanned.begin() + leftCount, cardPlanned.end());
         StableSortPlannedIndexesByTargetY(plannedByCard[cardIndex].left, plannedCallouts, callouts);
@@ -430,9 +433,9 @@ LayoutGuideSheetPlacementResult PlaceLayoutGuideSheetCallouts(
         for (const size_t plannedIndex : plannedIndexes) {
             const PlannedCallout& planned = plannedCallouts[plannedIndex];
             const LayoutGuideSheetPlacementCallout& callout = callouts[planned.calloutIndex];
-            const int bubbleX = side == LayoutGuideSheetExitSide::Left ?
-                block.itemX - style.calloutGap - callout.bubbleRect.Width() :
-                block.itemX + block.itemWidth + style.calloutGap;
+            const int bubbleX = side == LayoutGuideSheetExitSide::Left
+                ? block.itemX - style.calloutGap - callout.bubbleRect.Width()
+                : block.itemX + block.itemWidth + style.calloutGap;
             const RenderRect
                 bubbleRect{bubbleX, y, bubbleX + callout.bubbleRect.Width(), y + callout.bubbleRect.Height()};
             const RenderPoint bubbleAttachment{
@@ -467,9 +470,9 @@ LayoutGuideSheetPlacementResult PlaceLayoutGuideSheetCallouts(
             const PlannedCallout& planned = plannedCallouts[plannedIndex];
             const LayoutGuideSheetPlacementCallout& callout = callouts[planned.calloutIndex];
             const int bubbleX = block.itemX + (block.itemWidth - callout.bubbleRect.Width()) / 2;
-            const int bubbleY = side == LayoutGuideSheetExitSide::Top ?
-                block.itemY - style.calloutGap - callout.bubbleRect.Height() :
-                block.itemY + block.itemHeight + style.calloutGap;
+            const int bubbleY = side == LayoutGuideSheetExitSide::Top
+                ? block.itemY - style.calloutGap - callout.bubbleRect.Height()
+                : block.itemY + block.itemHeight + style.calloutGap;
             const RenderRect bubbleRect{
                 bubbleX, bubbleY, bubbleX + callout.bubbleRect.Width(), bubbleY + callout.bubbleRect.Height()
             };
@@ -807,9 +810,9 @@ LayoutGuideSheetPlacementResult PlaceLayoutGuideSheetCallouts(
     const auto topBottomBubbleRect = [&](size_t plannedIndex, LayoutGuideSheetExitSide side, const BlockLayout& block) {
         const LayoutGuideSheetPlacementCallout& callout = callouts[plannedCallouts[plannedIndex].calloutIndex];
         const int x = block.itemX + (block.itemWidth - callout.bubbleRect.Width()) / 2;
-        const int y = side == LayoutGuideSheetExitSide::Top ?
-            block.itemY - style.calloutGap - callout.bubbleRect.Height() :
-            block.itemY + block.itemHeight + style.calloutGap;
+        const int y = side == LayoutGuideSheetExitSide::Top
+            ? block.itemY - style.calloutGap - callout.bubbleRect.Height()
+            : block.itemY + block.itemHeight + style.calloutGap;
         return RenderRect{x, y, x + callout.bubbleRect.Width(), y + callout.bubbleRect.Height()};
     };
 
@@ -871,9 +874,9 @@ LayoutGuideSheetPlacementResult PlaceLayoutGuideSheetCallouts(
         for (const size_t plannedIndex : plannedIndexes) {
             const PlannedCallout& planned = plannedCallouts[plannedIndex];
             LayoutGuideSheetPlacementCallout& callout = callouts[planned.calloutIndex];
-            const int x = side == LayoutGuideSheetExitSide::Left ?
-                block.itemX - style.calloutGap - callout.bubbleRect.Width() :
-                block.itemX + block.itemWidth + style.calloutGap;
+            const int x = side == LayoutGuideSheetExitSide::Left
+                ? block.itemX - style.calloutGap - callout.bubbleRect.Width()
+                : block.itemX + block.itemWidth + style.calloutGap;
             callout.bubbleRect = RenderRect{x, y, x + callout.bubbleRect.Width(), y + callout.bubbleRect.Height()};
             callout.exitSide = side;
             callout.bubbleAttachment = RenderPoint{
@@ -882,9 +885,13 @@ LayoutGuideSheetPlacementResult PlaceLayoutGuideSheetCallouts(
             };
             const int dx = cardRect.left - cardPlacements[planned.cardIndex].sourceRect.left;
             const int dy = cardRect.top - cardPlacements[planned.cardIndex].sourceRect.top;
-            const RenderRect targetRect = cardPlacements[planned.cardIndex].overview ? TransformRect(
-                planned.target, cardPlacements[planned.cardIndex].sourceRect, cardPlacements[planned.cardIndex].destRect
-            ) : OffsetRenderRect(planned.target, dx, dy);
+            const RenderRect targetRect = cardPlacements[planned.cardIndex].overview
+                ? TransformRect(
+                    planned.target,
+                    cardPlacements[planned.cardIndex].sourceRect,
+                    cardPlacements[planned.cardIndex].destRect
+                )
+                : OffsetRenderRect(planned.target, dx, dy);
             callout.targetAttachment =
                 TargetAttachmentForCallout(callout, targetRect, callout.bubbleAttachment, style.gaugeRingThickness);
             y = callout.bubbleRect.bottom + style.rowGap;
@@ -901,9 +908,9 @@ LayoutGuideSheetPlacementResult PlaceLayoutGuideSheetCallouts(
             const PlannedCallout& planned = plannedCallouts[plannedIndex];
             LayoutGuideSheetPlacementCallout& callout = callouts[planned.calloutIndex];
             const int x = block.itemX + (block.itemWidth - callout.bubbleRect.Width()) / 2;
-            const int y = side == LayoutGuideSheetExitSide::Top ?
-                block.itemY - style.calloutGap - callout.bubbleRect.Height() :
-                block.itemY + block.itemHeight + style.calloutGap;
+            const int y = side == LayoutGuideSheetExitSide::Top
+                ? block.itemY - style.calloutGap - callout.bubbleRect.Height()
+                : block.itemY + block.itemHeight + style.calloutGap;
             callout.bubbleRect = RenderRect{x, y, x + callout.bubbleRect.Width(), y + callout.bubbleRect.Height()};
             callout.exitSide = side;
             callout.bubbleAttachment = RenderPoint{
@@ -912,9 +919,13 @@ LayoutGuideSheetPlacementResult PlaceLayoutGuideSheetCallouts(
             };
             const int dx = cardRect.left - cardPlacements[planned.cardIndex].sourceRect.left;
             const int dy = cardRect.top - cardPlacements[planned.cardIndex].sourceRect.top;
-            const RenderRect targetRect = cardPlacements[planned.cardIndex].overview ? TransformRect(
-                planned.target, cardPlacements[planned.cardIndex].sourceRect, cardPlacements[planned.cardIndex].destRect
-            ) : OffsetRenderRect(planned.target, dx, dy);
+            const RenderRect targetRect = cardPlacements[planned.cardIndex].overview
+                ? TransformRect(
+                    planned.target,
+                    cardPlacements[planned.cardIndex].sourceRect,
+                    cardPlacements[planned.cardIndex].destRect
+                )
+                : OffsetRenderRect(planned.target, dx, dy);
             callout.targetAttachment =
                 TargetAttachmentForCallout(callout, targetRect, callout.bubbleAttachment, style.gaugeRingThickness);
         }

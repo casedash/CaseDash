@@ -357,8 +357,9 @@ std::vector<int> FindUndocumentedWideLiteralLines(const std::string& text) {
                 (text[static_cast<size_t>(literalIndex)] == '"' || text[static_cast<size_t>(literalIndex)] == '\'')
             ) {
                 const bool raw = literalIndex > 0 && text.substr(static_cast<size_t>(literalIndex - 1), 2) == "R\"";
-                const int end = raw ? SkipRawStringLiteral(text, literalIndex - 1) :
-                    SkipQuotedLiteral(text, literalIndex, text[static_cast<size_t>(literalIndex)]);
+                const int end = raw
+                    ? SkipRawStringLiteral(text, literalIndex - 1)
+                    : SkipQuotedLiteral(text, literalIndex, text[static_cast<size_t>(literalIndex)]);
                 if (!IsAllowedConstWideStringLiteral(text, index, literalIndex, end)) {
                     lines.push_back(line);
                 }
@@ -825,8 +826,9 @@ public:
             config.At("header_suffix_group").AsString()
         )),
         largeSourceFileLocThreshold_(
-            config.Find("large_source_file_loc_threshold") != nullptr ?
-                config.At("large_source_file_loc_threshold").AsInt() : 1000
+            config.Find("large_source_file_loc_threshold") != nullptr
+                ? config.At("large_source_file_loc_threshold").AsInt()
+                : 1000
         ),
         packageEncapsulationMessage_(config.At("package_encapsulation_message").AsString()),
         packageDependencyMessage_(config.At("package_dependency_message").AsString())

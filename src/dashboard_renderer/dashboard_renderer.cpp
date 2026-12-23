@@ -432,8 +432,9 @@ void DashboardRenderer::DrawResolvedWidget(const WidgetLayout& widget, const Met
     }
     layoutResolver_->SetEditArtifactContext(
         widget.overlayOwners,
-        currentWidgetAnimationLayer_ == WidgetAnimationLayer::Overlay ? LayoutEditOverlayAffordanceLayer::Foreground :
-            LayoutEditOverlayAffordanceLayer::Background
+        currentWidgetAnimationLayer_ == WidgetAnimationLayer::Overlay
+            ? LayoutEditOverlayAffordanceLayer::Foreground
+            : LayoutEditOverlayAffordanceLayer::Background
     );
     widget.widget->Draw(*this, widget, metrics);
     layoutResolver_->ResetEditArtifactContext();
@@ -482,8 +483,9 @@ bool DashboardRenderer::DrawWindowInternal(
         if (presentationHwnd_ == nullptr) {
             return presentation_->PresentFrameSynchronously(std::move(frame));
         }
-        return waitForPresentation ? presentation_->PublishFrameAndWait(std::move(frame)) :
-            presentation_->PublishFrame(std::move(frame));
+        return waitForPresentation
+            ? presentation_->PublishFrameAndWait(std::move(frame))
+            : presentation_->PublishFrame(std::move(frame));
     }();
     if (!presented) {
         lastError_ = presentation_->LastError();
@@ -1402,8 +1404,9 @@ void DashboardRenderer::WriteTraceFmt(ResourceStringId format, ...) const {
 }
 
 int DashboardRenderer::WidgetExtentForAxis(const WidgetLayout& widget, LayoutGuideAxis axis) const {
-    return axis == LayoutGuideAxis::Vertical ? std::max(0, static_cast<int>(widget.rect.right - widget.rect.left)) :
-        std::max(0, static_cast<int>(widget.rect.bottom - widget.rect.top));
+    return axis == LayoutGuideAxis::Vertical
+        ? std::max(0, static_cast<int>(widget.rect.right - widget.rect.left))
+        : std::max(0, static_cast<int>(widget.rect.bottom - widget.rect.top));
 }
 
 bool DashboardRenderer::IsWidgetAffectedByGuide(const WidgetLayout& widget, const LayoutEditGuide& guide) const {

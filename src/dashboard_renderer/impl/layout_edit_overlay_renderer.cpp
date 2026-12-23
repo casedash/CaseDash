@@ -339,8 +339,9 @@ void DashboardLayoutEditOverlayRenderer::DrawHoveredEditableAnchorHighlight(
 
         const bool reorderShape =
             highlighted.shape == AnchorShape::VerticalReorder || highlighted.shape == AnchorShape::HorizontalReorder;
-        const int outlineWidth = reorderShape ? (std::max)(1, renderer_.ScaleLogical(1)) :
-            (activeEmphasis ? (std::max)(2, renderer_.ScaleLogical(2)) : (std::max)(1, renderer_.ScaleLogical(1)));
+        const int outlineWidth = reorderShape
+            ? (std::max)(1, renderer_.ScaleLogical(1))
+            : (activeEmphasis ? (std::max)(2, renderer_.ScaleLogical(2)) : (std::max)(1, renderer_.ScaleLogical(1)));
         DrawLayoutEditAnchorShape(
             renderer_.Renderer(),
             highlighted.shape,
@@ -381,8 +382,9 @@ std::optional<DashboardLayoutEditOverlayRenderer::OverlayAffordanceRect> Dashboa
                 MatchesCardChromeSelectionIdentity(*overlayState.hoveredEditableCard, cardIdentity) &&
                 !card.chromeLayout.titleRect.IsEmpty()
             ) {
-                const RenderRect titleRect = card.chromeLayout.iconRect.IsEmpty() ? card.chromeLayout.titleRect :
-                    UnionRect(card.chromeLayout.iconRect, card.chromeLayout.titleRect);
+                const RenderRect titleRect = card.chromeLayout.iconRect.IsEmpty()
+                    ? card.chromeLayout.titleRect
+                    : UnionRect(card.chromeLayout.iconRect, card.chromeLayout.titleRect);
                 return OverlayAffordanceRect{titleRect, &card.chrome.overlayOwners, card.chrome.overlayLayer};
             }
         }
@@ -774,8 +776,9 @@ void DashboardLayoutEditOverlayRenderer::DrawLayoutEditGuides(
         );
         const RenderPoint end = ApplyOverlayDragOffset(
             overlayState,
-            guide.axis == LayoutGuideAxis::Vertical ? RenderPoint{guide.lineRect.left, guide.lineRect.bottom} :
-                RenderPoint{guide.lineRect.right, guide.lineRect.top},
+            guide.axis == LayoutGuideAxis::Vertical
+                ? RenderPoint{guide.lineRect.left, guide.lineRect.bottom}
+                : RenderPoint{guide.lineRect.right, guide.lineRect.top},
             guide.overlayOwners
         );
         renderer_.Renderer().DrawSolidLine(start, end, RenderStroke::Solid(
@@ -958,8 +961,9 @@ void DashboardLayoutEditOverlayRenderer::DrawDottedHighlightRect(
         return;
     }
     const int padding = std::max(1, renderer_.ScaleLogical(1));
-    const RenderRect outlineRect = outside ? rect.Inflate(padding, padding) :
-        RenderRect{rect.left + padding, rect.top + padding, rect.right - padding, rect.bottom - padding};
+    const RenderRect outlineRect = outside
+        ? rect.Inflate(padding, padding)
+        : RenderRect{rect.left + padding, rect.top + padding, rect.right - padding, rect.bottom - padding};
     const RenderRect drawRect = outlineRect.IsEmpty() ? rect : outlineRect;
     const int strokeWidth =
         active ? (std::max)(2, renderer_.ScaleLogical(2)) : (std::max)(1, renderer_.ScaleLogical(1));
@@ -1320,8 +1324,9 @@ void DashboardLayoutEditOverlayRenderer::DrawContainerChildReorderOverlay(const 
     }
     renderer_.Renderer().DrawSolidRect(
         childRect, RenderStroke::Dotted(ActiveEditColor(*renderer_.activeOverlayState_), static_cast<float>(
-            UseActiveEditEmphasis(*renderer_.activeOverlayState_, true) ? (std::max)(2, renderer_.ScaleLogical(2)) :
-                (std::max)(1, renderer_.ScaleLogical(1))
+            UseActiveEditEmphasis(*renderer_.activeOverlayState_, true)
+                ? (std::max)(2, renderer_.ScaleLogical(2))
+                : (std::max)(1, renderer_.ScaleLogical(1))
         ))
     );
     renderer_.PopWidgetAnimationTranslation();

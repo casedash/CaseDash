@@ -63,8 +63,9 @@ std::optional<int> RelaunchElevatedIfRequested(const CommandLineArguments& comma
     }
     // Size: reuse util/paths fixed-buffer capture instead of keeping a second vector-based path reader in main.
     DWORD exitCode = 1;
-    return RunElevatedSelfAndWait(nullptr, parameters, GetWorkingDirectory(), SW_SHOWNORMAL, &exitCode) ?
-        static_cast<int>(exitCode) : 1;
+    return RunElevatedSelfAndWait(nullptr, parameters, GetWorkingDirectory(), SW_SHOWNORMAL, &exitCode)
+        ? static_cast<int>(exitCode)
+        : 1;
 }
 
 void ReportMainDiagnosticsError(const DiagnosticsOptions& options, std::string_view message) {

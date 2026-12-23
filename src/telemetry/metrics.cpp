@@ -334,8 +334,9 @@ std::string FormatMetricValueText(
         case MetricDisplayStyle::Scalar:
             return FormatScalarValue(primaryValue, definition.unit, ResolveScalarPrecision(metricRef));
         case MetricDisplayStyle::Memory:
-            return primaryValue.has_value() && secondaryValue.has_value() ?
-                FormatMemoryValue(*primaryValue, *secondaryValue, definition.unit) : std::string("N/A");
+            return primaryValue.has_value() && secondaryValue.has_value()
+                ? FormatMemoryValue(*primaryValue, *secondaryValue, definition.unit)
+                : std::string("N/A");
         case MetricDisplayStyle::Throughput:
             return
                 primaryValue.has_value() ? FormatThroughputValue(*primaryValue, definition.unit) : std::string("N/A");
@@ -1028,8 +1029,9 @@ bool IsStaticTextMetric(std::string_view metricRef) {
 
 std::optional<MetricDisplayStyle> FindMetricDisplayStyle(std::string_view metricRef) {
     const MetricBindingMatch match = FindMetricBinding(metricRef);
-    return match.binding != nullptr && BindingHasFlag(*match.binding, kHasMetricStyleFlag) ?
-        std::optional<MetricDisplayStyle>(match.binding->metricStyle) : std::nullopt;
+    return match.binding != nullptr && BindingHasFlag(*match.binding, kHasMetricStyleFlag)
+        ? std::optional<MetricDisplayStyle>(match.binding->metricStyle)
+        : std::nullopt;
 }
 
 ConfigMetricCatalog TelemetryMetricCatalog() {
@@ -1179,19 +1181,23 @@ const MetricSource::DriveRowCacheEntry& MetricSource::CacheDriveRow(size_t rowIn
         driveRowCacheCount_ < std::size(driveRowCache_) ? driveRowCacheCount_++ : std::size(driveRowCache_) - 1;
     auto& entry = driveRowCache_[slot];
     const auto& drive = snapshot_.drives[rowIndex];
-    const double readActivity = driveRowsTotalReadMbps_ > 0.0 ?
-        ClampFinite(FiniteNonNegativeOr(drive.readMbps) / driveRowsTotalReadMbps_, 0.0, 1.0) : 0.0;
-    const double writeActivity = driveRowsTotalWriteMbps_ > 0.0 ?
-        ClampFinite(FiniteNonNegativeOr(drive.writeMbps) / driveRowsTotalWriteMbps_, 0.0, 1.0) : 0.0;
+    const double readActivity = driveRowsTotalReadMbps_ > 0.0
+        ? ClampFinite(FiniteNonNegativeOr(drive.readMbps) / driveRowsTotalReadMbps_, 0.0, 1.0)
+        : 0.0;
+    const double writeActivity = driveRowsTotalWriteMbps_ > 0.0
+        ? ClampFinite(FiniteNonNegativeOr(drive.writeMbps) / driveRowsTotalWriteMbps_, 0.0, 1.0)
+        : 0.0;
     entry.row = DriveRow{
         drive.label,
         readActivity,
         writeActivity,
         ClampFinite(drive.usedPercent, 0.0, 100.0),
-        driveUsageDefinition_ != nullptr ?
-            FormatMetricValueText(*driveUsageDefinition_, "drive.usage", drive.usedPercent) : std::string{},
-        driveFreeDefinition_ != nullptr ? FormatMetricValueText(*driveFreeDefinition_, "drive.free", drive.freeGb) :
-            std::string{}
+        driveUsageDefinition_ != nullptr
+            ? FormatMetricValueText(*driveUsageDefinition_, "drive.usage", drive.usedPercent)
+            : std::string{},
+        driveFreeDefinition_ != nullptr
+            ? FormatMetricValueText(*driveFreeDefinition_, "drive.free", drive.freeGb)
+            : std::string{}
     };
     entry.rowIndex = rowIndex;
     return entry;

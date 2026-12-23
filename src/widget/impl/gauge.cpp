@@ -406,8 +406,9 @@ void GaugeWidget::Draw(WidgetHost& renderer, const WidgetLayout& widget, const M
             renderer.MakeEditableTextBinding(
                 widget, WidgetHost::LayoutEditParameter::FontBig, 0, renderer.Config().layout.fonts.big.size
             ),
-            metric.state == MetricValueState::PermissionRequired ? WidgetHost::LayoutEditParameter::ColorWarning :
-                WidgetHost::LayoutEditParameter::ColorForeground
+            metric.state == MetricValueState::PermissionRequired
+                ? WidgetHost::LayoutEditParameter::ColorWarning
+                : WidgetHost::LayoutEditParameter::ColorForeground
         );
         renderer
             .EditArtifacts()

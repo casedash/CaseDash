@@ -737,8 +737,9 @@ bool LayoutGuideSheetRenderer::Render(
         const bool constrained = constrainedWidth > 0;
         const int parameterWidth =
             std::max(1, dashboardRenderer_.Renderer().MeasureTextWidth(TextStyleId::Small, callout.parameterLine));
-        const int descriptionWidth = callout.descriptionLine.empty() ? 0 :
-            std::max(1, dashboardRenderer_.Renderer().MeasureTextWidth(TextStyleId::Small, callout.descriptionLine));
+        const int descriptionWidth = callout.descriptionLine.empty()
+            ? 0
+            : std::max(1, dashboardRenderer_.Renderer().MeasureTextWidth(TextStyleId::Small, callout.descriptionLine));
         const int contentWidth = std::max(parameterWidth, descriptionWidth);
         const int bubbleWidth = constrained ? constrainedWidth : contentWidth + bubblePaddingX * 2;
         const int constrainedContentWidth = std::max(1, bubbleWidth - bubblePaddingX * 2);
@@ -1069,9 +1070,11 @@ bool LayoutGuideSheetRenderer::Render(
                     callout.descriptionLine,
                     TextStyleId::Small,
                     RenderColorId::LayoutGuideCalloutDescription,
-                    callout.wrapDescription ?
-                        TextLayoutOptions::Wrapped(TextHorizontalAlign::Leading, TextVerticalAlign::Top, true, false) :
-                        TextLayoutOptions::SingleLine(TextHorizontalAlign::Leading, TextVerticalAlign::Top, true, true)
+                    callout.wrapDescription
+                        ? TextLayoutOptions::Wrapped(TextHorizontalAlign::Leading, TextVerticalAlign::Top, true, false)
+                        : TextLayoutOptions::SingleLine(
+                            TextHorizontalAlign::Leading, TextVerticalAlign::Top, true, true
+                        )
                 );
             }
         }

@@ -208,8 +208,9 @@ void DrawGraphAnimated(
         maxValue = 10.0;
     }
     const double guideStep = IsFiniteDouble(guideStepMbps) && guideStepMbps > 0.0 ? guideStepMbps : 5.0;
-    const double markerInterval = IsFiniteDouble(timeMarkerIntervalSamples) && timeMarkerIntervalSamples > 0.0 ?
-        timeMarkerIntervalSamples : kThroughputTimeMarkerIntervalSamples;
+    const double markerInterval = IsFiniteDouble(timeMarkerIntervalSamples) && timeMarkerIntervalSamples > 0.0
+        ? timeMarkerIntervalSamples
+        : kThroughputTimeMarkerIntervalSamples;
     const double plotShift = FiniteNonNegativeOr(plotShiftSamples);
     const size_t historyDenominator = PlotIntervalCount(bodySampleCount);
     const double markerOffset = NormalizeMarkerOffsetSamples(timeMarkerOffsetSamples, markerInterval);

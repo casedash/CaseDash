@@ -216,8 +216,9 @@ std::string FindConfiguredBoardMetricBinding(const AppConfig& config, const Layo
         return {};
     }
 
-    const auto& bindings = target->kind == BoardMetricBindingKind::Temperature ?
-        config.layout.board.temperatureSensorNames : config.layout.board.fanSensorNames;
+    const auto& bindings = target->kind == BoardMetricBindingKind::Temperature
+        ? config.layout.board.temperatureSensorNames
+        : config.layout.board.fanSensorNames;
     const auto it = bindings.find(target->logicalName);
     if (it != bindings.end() && !it->second.empty()) {
         return it->second;

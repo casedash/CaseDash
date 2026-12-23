@@ -146,8 +146,9 @@ std::string BuildContainerChildOrderTooltipText(const AppConfig& config, const L
     if (!firstLine.has_value()) {
         return {};
     }
-    const ResourceStringId descriptionKey = anchor.shape == AnchorShape::HorizontalReorder ?
-        RES_STR("layout_edit.container_reorder_horizontal") : RES_STR("layout_edit.container_reorder_vertical");
+    const ResourceStringId descriptionKey = anchor.shape == AnchorShape::HorizontalReorder
+        ? RES_STR("layout_edit.container_reorder_horizontal")
+        : RES_STR("layout_edit.container_reorder_vertical");
     return TooltipText(*firstLine, FindLocalizedText(descriptionKey));
 }
 
@@ -271,8 +272,9 @@ bool BuildLayoutEditTooltipTextForPayload(
                 rowIndex = anchor->key.anchorId;
                 addRowAnchor = anchor->shape == AnchorShape::Plus;
             }
-            tooltipText = addRowAnchor ? BuildMetricListAddRowTooltipText(config, *nodeFieldKey) :
-                BuildMetricListOrderTooltipText(config, *nodeFieldKey, rowIndex);
+            tooltipText = addRowAnchor
+                ? BuildMetricListAddRowTooltipText(config, *nodeFieldKey)
+                : BuildMetricListOrderTooltipText(config, *nodeFieldKey, rowIndex);
             if (tooltipText.empty()) {
                 return AbortTooltipBuild(errorReason, "empty_metric_list_text");
             }
